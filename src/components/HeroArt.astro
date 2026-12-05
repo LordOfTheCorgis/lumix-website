@@ -19,10 +19,10 @@ const { games, class: className = "" } = Astro.props;
 // a real image in
 const HERO_MIN_WIDTH = 1200;
 
-// 1600 is plenty, it's behind a veil anyway
+// 1440 at q50 is plenty, it's behind a veil and a gradient anyway. 1600 at q68 was 500kb for factorio
 const art = await Promise.all(
   games.filter((g) => g.image.width >= HERO_MIN_WIDTH).map(async (g) => {
-    const img = await getImage({ src: g.image, width: 1600, format: "webp", quality: 68 });
+    const img = await getImage({ src: g.image, width: 1440, format: "webp", quality: 50 });
     return { slug: g.slug, src: img.src, accent: g.accent };
   })
 );
