@@ -127,26 +127,5 @@
     "url": "https://elitemodification.com/",
     "discord": "https://discord.gg/tW2Ybp5UDt",
     "logo": "elite-modification.webp"
-  },
-  {
-    "name": "FG Development Studio",
-    "mark": "FG",
-    "founder": "Freedom_Gaming23",
-    "description": "FG Development Studios is a veteran-run FiveM development studio focused on quality assets at prices server owners can actually afford. Every release is actively maintained and supported after purchase. No abandonware, no upsells.",
-    "services": [
-      "MLOs & Ymaps",
-      "Custom props & 3D modeling",
-      "Vehicle liveries & EUP retextures",
-      "Custom patches & logos",
-      "Occasional server scripts"
-    ],
-    "note": "Building for FiveM today, with development already pointed at next-gen GTARP platforms and the GTA 6 ecosystem.",
-    "offer": {
-      "code": "Lumix15FG",
-      "text": "15% off at checkout"
-    },
-    "url": "https://fgdevelopment.tebex.io/",
-    "discord": "https://discord.gg/SZhU2cFc4Q",
-    "logo": "fg-development-studio.webp"
   }
 ]
