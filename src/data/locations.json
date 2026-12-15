@@ -1,7 +1,6 @@
 [
   {
     "city": "Dallas",
-    "soldOut": true,
     "whmcsId": 6,
     "region": "Texas",
     "slug": "dallas",
@@ -62,7 +61,6 @@
         "name": "dev-srv-01",
         "ip": ""
       }
-    ],
-    "soldOut": true
+    ]
   }
 ]
