@@ -62,6 +62,7 @@
         "name": "dev-srv-01",
         "ip": ""
       }
-    ]
+    ],
+    "soldOut": true
   }
 ]
