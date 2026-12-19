@@ -52,9 +52,16 @@ async function check(target) {
   return first.up ? first : probe(target);
 }
 
+// schema 2 is this collector. anything else on the status-data branch is the
+// old job's output (Oct to Nov, different targets). throw it away once rather
+// than let it count toward the 30-day number.
+const SCHEMA = 2;
+
 function load() {
-  if (!existsSync(FILE)) return { updated: null, targets: {}, outages: [] };
-  return JSON.parse(readFileSync(FILE, "utf8"));
+  const fresh = { schema: SCHEMA, updated: null, targets: {}, outages: [] };
+  if (!existsSync(FILE)) return fresh;
+  const old = JSON.parse(readFileSync(FILE, "utf8"));
+  return old.schema === SCHEMA ? old : fresh;
 }
 
 function fold(state, id, result, now) {

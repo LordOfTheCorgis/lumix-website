@@ -270,15 +270,25 @@ const regions = HOSTING.filter((r) => r.pingUrl).map((r) => ({
     summary.textContent = `${pct}% up, last 30 days · since ${since}`;
   }
 
+  // the collector runs every 5 min. if the newest check is older than this,
+  // the job has stopped and the strips would be lying about the present
+  const STALE_MS = 30 * 60 * 1000;
+
   async function load() {
     try {
       const res = await fetch(RAW, { cache: "no-store" });
       if (!res.ok) throw new Error(String(res.status));
       const data = (await res.json()) as History;
+      const when = data.updated ? new Date(data.updated) : null;
+      const fresh = !!when && Date.now() - when.getTime() < STALE_MS;
+      if (!fresh) {
+        rows.forEach((row) => paint(row, {}));
+        if (stamp) stamp.textContent = when ? "Checks paused, last one was not recent" : "No checks yet";
+        return;
+      }
       rows.forEach((row) => paint(row, data.targets?.[row.dataset.historyId!]?.days ?? {}));
       if (stamp) {
-        const when = new Date(data.updated ?? Date.now());
-        stamp.textContent = `Updated ${when.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "UTC", timeZoneName: "short" })}`;
+        stamp.textContent = `Updated ${when!.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "UTC", timeZoneName: "short" })}`;
       }
     } catch {
       rows.forEach((row) => paint(row, {}));
