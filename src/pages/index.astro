@@ -44,7 +44,10 @@ const cheapest = Math.min(
           <Fragment>
             <a href={trust.url} rel="noopener" class="inline-flex items-center gap-2 hover:text-paper">
               <span class="text-paper" aria-hidden="true">★</span>
-              <span><span class="text-paper font-medium">{trust.score.toFixed(1)}</span> on Trustpilot</span>
+              <span>
+                <span><span class="text-paper font-medium">{trust.score.toFixed(1)}</span> on Trustpilot</span>
+                {trust.note && <span class="block text-slate">{trust.note}</span>}
+              </span>
             </a>
             <span class="text-slate" aria-hidden="true">·</span>
           </Fragment>

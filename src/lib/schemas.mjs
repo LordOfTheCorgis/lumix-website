@@ -90,6 +90,8 @@ export const settingsSchema = z.object({
   trust: z.object({
     score: z.number().min(0).max(5).nullable(),
     reviews: z.number().int().min(0).nullable(),
+    /** small caption under the score. optional so old settings files still parse */
+    note: z.string().optional(),
     /** bump when the score changes or it goes stale quietly. the admin does it */
     updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     url: url,
