@@ -7,6 +7,7 @@ import { byFeatured } from "../lib/gameOrder";
 import PingTest from "../components/PingTest.astro";
 import Globe from "../components/Globe.astro";
 import { HOSTING, MITIGATION } from "../lib/locations";
+import { NODES } from "../lib/hardware";
 import { links } from "../config";
 
 const games = (await getCollection("games"))
@@ -68,6 +69,14 @@ const open = HOSTING.filter((r) => !r.soldOut);
                 <dt class="instrument text-slate">Games</dt>
                 <dd class="small mt-1 text-fog">All {games.length}</dd>
               </div>
+              {NODES.filter((n) => n.region === r.slug).map((n) => (
+                <div class="col-span-2">
+                  <dt class="instrument text-slate">Hardware</dt>
+                  <dd class="small mt-1 text-fog">
+                    {n.cpu}, {n.cores} cores, {n.boostGhz} GHz boost, {n.ramGb} GB {n.ramType}, {n.storage}
+                  </dd>
+                </div>
+              ))}
             </dl>
           </article>
         ))}
