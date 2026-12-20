@@ -96,7 +96,7 @@ Billing in advance means a service is paid for before the term it covers, and re
 
 You are responsible for keeping payment details current. Prices may change, and where they do, the change applies from your next renewal rather than mid-term.
 
-Refunds are not guaranteed and are issued at our sole discretion unless required by law.
+Refunds are governed by our [Refund Policy](/refund-policy/). Outside that policy, refunds are not guaranteed and are issued at our sole discretion unless required by law.
 
 ### 5.1 Right of Withdrawal (EU, EEA and UK Consumers) and Consent to Immediate Performance
 
