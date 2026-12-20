@@ -12,7 +12,7 @@
   "highlights": [
     "Latest Java, updates from the Startup tab",
     "Automatic backups on a schedule you set",
-    "Dedicated vCores on RAID 1 NVMe, never oversold"
+    "A fixed vCore allowance on RAID 1 NVMe"
   ],
   "plans": [
     {

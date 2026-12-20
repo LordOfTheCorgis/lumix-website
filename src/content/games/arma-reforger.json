@@ -4,7 +4,7 @@
   "shortLabel": "Arma Reforger",
   "status": "live",
   "tagline": "Milsim-grade dedicated servers for Conflict, Game Master and your own scenarios.",
-  "description": "Arma Reforger servers are bound by simulation load, so tiers climb on dedicated vCores and RAM rather than slot counts. Pick a scenario, set your passwords and BattlEye from the panel, and run up to 256 players on the bigger plans. Mods load from the config on every start.",
+  "description": "Arma Reforger servers are bound by simulation load, so tiers climb on vCores and RAM rather than slot counts. Pick a scenario, set your passwords and BattlEye from the panel, and run up to 256 players on the bigger plans. Mods load from the config on every start.",
   "logo": "../../assets/logos/arma-reforger.svg",
   "image": "../../assets/games/arma-reforger.jpg",
   "accent": "#65a30d",
@@ -12,7 +12,7 @@
   "highlights": [
     "Scenario, passwords and BattlEye from the panel",
     "Mods and updates applied on every start",
-    "Dedicated vCores on RAID 1 NVMe, never oversold"
+    "A fixed vCore allowance on RAID 1 NVMe"
   ],
   "plans": [
     {

@@ -4,7 +4,7 @@
   "shortLabel": "RedM",
   "status": "live",
   "tagline": "Red Dead roleplay servers with room for a full VORP or RSG resource list.",
-  "description": "Built on the same Cfx.re stack as our FiveM hosting, so txAdmin, MySQL and the resource folder work the way you already know. Unmetered slots, dedicated vCores and NVMe storage on RAID 1, so restarts stay quick on a heavy frontier build.",
+  "description": "Built on the same Cfx.re stack as our FiveM hosting, so txAdmin, MySQL and the resource folder work the way you already know. Unmetered slots, high-clock Ryzen vCores and NVMe storage on RAID 1, so restarts stay quick on a heavy frontier build.",
   "logo": "../../assets/logos/redm.webp",
   "image": "../../assets/games/redm.jpg",
   "accent": "#c2410c",
@@ -12,7 +12,7 @@
   "highlights": [
     "txAdmin and MySQL provisioned on deploy",
     "VORP, RSG and RedEM:2023 ready",
-    "Dedicated vCores, never oversold"
+    "A fixed vCore allowance on every plan"
   ],
   "plans": [
     {

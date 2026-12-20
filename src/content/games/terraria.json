@@ -12,7 +12,7 @@
   "highlights": [
     "Vanilla clients join, no mods needed",
     "Plugins, regions and bans through TShock",
-    "Dedicated vCores on RAID 1 NVMe, never oversold"
+    "A fixed vCore allowance on RAID 1 NVMe"
   ],
   "plans": [
     {
