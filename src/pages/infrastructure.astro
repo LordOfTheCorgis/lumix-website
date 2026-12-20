@@ -5,75 +5,32 @@
 import Layout from "../layouts/Layout.astro";
 
 const nodes = [
-  {
-    city: "Miami",
-    cpu: "AMD Ryzen 5 5600X",
-    clocks: "3.7 GHz base, up to 4.6 GHz boost",
-    arch: "Zen 3",
-    ram: "128 GB DDR4",
-    disks: "2 x 1 TB NVMe, RAID 1",
-    drive: "SK hynix Gold P31",
-  },
-  {
-    city: "Ashburn",
-    cpu: "AMD Ryzen 5 7600",
-    clocks: "3.8 GHz base, up to 5.1 GHz boost",
-    arch: "Zen 4",
-    ram: "128 GB DDR5",
-    disks: "2 x 1 TB NVMe, RAID 1",
-    drive: "WD Black SN850X",
-  },
-  {
-    city: "Dallas",
-    cpu: "AMD Ryzen 7 5700X",
-    clocks: "3.4 GHz base, up to 4.6 GHz boost",
-    arch: "Zen 3",
-    ram: "128 GB DDR4",
-    disks: "2 x 1 TB NVMe, RAID 1",
-    drive: "WD Black SN770",
-  },
+  { city: "Miami", cpu: "Ryzen 5 5600X", arch: "Zen 3", base: "3.7", boost: "4.6", ram: "128 GB", gen: "DDR4", drive: "SK hynix Gold P31" },
+  { city: "Ashburn", cpu: "Ryzen 5 7600", arch: "Zen 4", base: "3.8", boost: "5.1", ram: "128 GB", gen: "DDR5", drive: "WD Black SN850X" },
+  { city: "Dallas", cpu: "Ryzen 7 5700X", arch: "Zen 3", base: "3.4", boost: "4.6", ram: "128 GB", gen: "DDR4", drive: "WD Black SN770" },
 ];
 
-const sections = [
+const parts = [
   {
-    id: "processors",
     title: "Processors",
-    body: [
-      "Game servers care about one thing above all: how fast a single core runs. FiveM, Minecraft, Palworld and most other games do their main work on one thread, so we buy consumer Ryzen chips with high boost clocks instead of slower, wider server parts.",
-      "Each plan comes with a fixed vCore allowance, and your server is held to it. A vCore is one hardware thread on the host. We do not pin your server to a specific physical core, so the host schedules your threads alongside the others on the same machine.",
-    ],
+    body: "Game servers live and die on single-core speed, because FiveM, Minecraft and Palworld do their main work on one thread. So we run high-boost consumer Ryzen chips, not slower, wider server parts. Each plan has a fixed vCore allowance and your server is held to it. A vCore is one hardware thread on the host, and we don't pin it to a physical core.",
   },
   {
-    id: "memory",
     title: "Memory",
-    body: [
-      "Each location runs four 32 GB modules in dual channel. Miami and Dallas use DDR4. Ashburn uses DDR5. The RAM on your plan is yours to use, and your server is held to that limit so one server cannot take memory from another.",
-    ],
+    body: "Four 32 GB modules per host in dual channel. The RAM on your plan is yours, and your server is held to that limit so a neighbour can't take it.",
   },
   {
-    id: "storage",
-    title: "Storage",
-    body: [
-      "Your server's files live on NVMe drives inside the same host that runs it. They are not on a network share, so file reads and writes never cross a network.",
-      "Every location uses two NVMe drives mirrored in RAID 1. One drive can fail and your server keeps running while we replace it. RAID 1 does not protect you from a deleted or corrupted file, because the mirror copies the mistake instantly. That is what backups are for.",
-      "Drive speed benchmarks are coming once our testing finishes. We will publish the numbers here with the method.",
-    ],
-  },
-  {
-    id: "virtualization",
-    title: "How your server is run",
-    body: [
-      "Each location runs on KVM virtual machines with Docker containers inside them. Your game server gets its own container, with its own CPU, memory and disk limits, managed through Lumi-Panel, our build of Pterodactyl. Other customers' servers cannot see your files.",
-    ],
+    title: "How it's run",
+    body: "KVM virtual machines with Docker containers inside. Your game server gets its own container with its own CPU, memory and disk limits, managed through Lumi-Panel, our build of Pterodactyl. Other customers' servers can't see your files.",
   },
 ];
 
 const backups = [
-  ["How often", "Whenever you choose. Make one on demand from the panel, or set a schedule and the panel runs it for you."],
-  ["How many", "Each plan includes a set number of backup slots, listed on the plan."],
-  ["How long we keep them", "Until you delete them or your service ends. They do not expire on their own."],
-  ["Where they live", "On the same location's storage as your server."],
-  ["How to restore", "Open Backups in the panel and restore the one you want. If the panel will not load, open a ticket and we will help."],
+  ["How often", "When you choose. Run one on demand, or set a schedule in the panel."],
+  ["How many", "A set number of slots per plan, listed on the plan."],
+  ["How long", "Until you delete them or your service ends. They don't expire."],
+  ["Where", "On your location's storage, next to your server."],
+  ["Restore", "Backups tab in the panel. If it won't load, open a ticket."],
 ];
 ---
 
@@ -81,82 +38,125 @@ const backups = [
   title="Infrastructure"
   description="The hardware behind your server in Miami, Ashburn and Dallas: exact Ryzen processors, DDR4 and DDR5 memory, NVMe storage on RAID 1, and how backups work."
 >
-  <section class="section border-b border-[var(--edge)]">
-    <div class="shell">
-      <h1 class="display-xl max-w-3xl">What your server runs on<span class="text-red">.</span></h1>
-      <p class="lead text-fog mt-6 max-w-xl">
-        The hardware behind each location. Every figure on this page comes from
-        the machines themselves.
-      </p>
-    </div>
-  </section>
-
   <section class="section">
     <div class="shell">
-      <h2 class="title">By location</h2>
-      <div data-grid-anchor class="mt-8 grid gap-[var(--grid-cell)] lg:grid-cols-3">
+      <div class="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16">
+        <h1 class="display-xl">What your server runs on<span class="text-red">.</span></h1>
+        <p class="lead text-fog max-w-md">
+          Read off the machines, not off a brochure. Same build quality in all
+          three locations.
+        </p>
+      </div>
+
+      <!-- spec sheet: one grid on desktop, three stacked cards on mobile -->
+      <div class="mt-12 grid gap-px overflow-hidden border border-[var(--edge-strong)] bg-[var(--edge)] lg:grid-cols-3">
         {nodes.map((n) => (
-          <article class="flex flex-col border border-[var(--edge)] p-6">
-            <h3 class="title">{n.city}</h3>
-            <dl class="mt-6 grid gap-y-4">
-              <div>
-                <dt class="instrument text-slate">Processor</dt>
-                <dd class="mt-1 text-paper">{n.cpu}</dd>
-                <dd class="small text-fog mt-1">{n.clocks}. {n.arch}.</dd>
-              </div>
-              <div>
+          <article class="bg-ink p-6 sm:p-8">
+            <div class="flex items-baseline justify-between">
+              <h2 class="title">{n.city}</h2>
+              <span class="instrument text-slate">{n.arch}</span>
+            </div>
+
+            <p class="mt-8 flex items-baseline gap-2 font-display tabular leading-none">
+              <span class="text-6xl font-semibold text-paper">{n.boost}</span>
+              <span class="text-fog">GHz boost</span>
+            </p>
+            <p class="small text-fog mt-2">AMD {n.cpu}, {n.base} GHz base</p>
+
+            <dl class="mt-8 grid gap-5 border-t border-[var(--edge)] pt-6">
+              <div class="flex items-baseline justify-between gap-4">
                 <dt class="instrument text-slate">Memory</dt>
-                <dd class="mt-1 text-paper">{n.ram}</dd>
+                <dd class="m-0 text-right text-paper">{n.ram} <span class="text-fog">{n.gen}</span></dd>
               </div>
-              <div>
+              <div class="flex items-baseline justify-between gap-4">
                 <dt class="instrument text-slate">Storage</dt>
-                <dd class="mt-1 text-paper">{n.disks}</dd>
-                <dd class="small text-fog mt-1">{n.drive}</dd>
+                <dd class="m-0 text-right text-paper">2 x 1 TB NVMe <span class="text-fog">RAID 1</span></dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-4">
+                <dt class="instrument text-slate">Drives</dt>
+                <dd class="m-0 text-right text-fog">{n.drive}</dd>
               </div>
             </dl>
           </article>
         ))}
       </div>
-      <p class="small text-fog mt-6 max-w-2xl">
-        Clock speeds are AMD's published ratings for each model. Your server's
-        real speed moves with load, as it does on any modern Ryzen.
+      <p class="small text-slate mt-4">
+        Clock speeds are AMD's published ratings. Real speed moves with load, as on any modern Ryzen.
       </p>
     </div>
   </section>
 
-  {sections.map((s) => (
-    <section id={s.id} class="section scroll-mt-24 border-t border-[var(--edge)]">
-      <div class="shell grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
-        <h2 class="title">{s.title}</h2>
-        <div class="max-w-prose">
-          {s.body.map((p) => <p class="text-fog mt-4 first:mt-0">{p}</p>)}
-        </div>
-      </div>
-    </section>
-  ))}
-
-  <section id="backups" class="section band scroll-mt-24 border-t border-[var(--edge)]">
-    <div class="shell grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
+  <section class="section band border-y border-[var(--edge)]">
+    <div class="shell grid gap-12 lg:grid-cols-2 lg:gap-16">
       <div>
-        <h2 class="title">Backups</h2>
-        <p class="lead text-fog mt-6 max-w-sm">You run your own, and they are quick to set up.</p>
-      </div>
-      <div>
-        <dl data-grid-anchor class="m-0">
-          {backups.map(([q, a]) => (
-            <div class="border-t border-[var(--edge)] py-5 first:border-t-0 first:pt-0">
-              <dt class="text-paper">{q}</dt>
-              <dd class="small text-fog m-0 mt-2">{a}</dd>
-            </div>
-          ))}
-        </dl>
-        <p class="small text-fog mt-4 max-w-prose">
-          We do not run backups for you. A backup stored next to your server
-          protects you from mistakes, not from losing the machine, so download
-          a copy of anything you cannot afford to lose. When your service ends,
-          your server and its backups are permanently deleted.
+        <h2 class="title">Storage</h2>
+        <p class="text-fog mt-4 max-w-prose">
+          Your files sit on NVMe inside the same host that runs your server, not
+          on a network share. Two drives per host hold identical copies, so one
+          can die and your server keeps running while we swap it.
+        </p>
+        <p class="small text-slate mt-4 max-w-prose">
+          RAID 1 doesn't save you from a deleted or corrupted file, because the
+          mirror copies the mistake instantly. That's what backups are for.
+          Drive speed numbers are coming once our testing finishes.
         </p>
       </div>
+
+      <figure class="m-0" aria-label="Two NVMe drives holding identical copies of your data">
+        <svg viewBox="0 0 360 150" class="w-full max-w-md" role="img" aria-hidden="true">
+          <g fill="none" stroke="currentColor" class="text-fog" stroke-width="1.5">
+            <rect x="12" y="20" width="120" height="110" rx="4" />
+            <rect x="228" y="20" width="120" height="110" rx="4" />
+            <path d="M138 62h84M138 88h84" class="text-paper" />
+            <path d="M146 56l-8 6 8 6M214 82l8 6-8 6" class="text-paper" />
+          </g>
+          <g fill="currentColor" class="text-paper" font-family="var(--font-display)">
+            <text x="72" y="62" text-anchor="middle" font-size="14">NVMe A</text>
+            <text x="288" y="62" text-anchor="middle" font-size="14">NVMe B</text>
+          </g>
+          <g fill="currentColor" class="text-slate" font-size="10" font-family="var(--font-sans)">
+            <text x="72" y="84" text-anchor="middle">your data</text>
+            <text x="288" y="84" text-anchor="middle">same data</text>
+          </g>
+          <text x="180" y="50" text-anchor="middle" font-size="11" fill="var(--color-red-tint)" font-family="var(--font-display)" letter-spacing="1.5">RAID 1</text>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="grid gap-px overflow-hidden border border-[var(--edge-strong)] bg-[var(--edge)] lg:grid-cols-3">
+        {parts.map((p) => (
+          <article class="bg-ink p-6 sm:p-8">
+            <h2 class="title">{p.title}</h2>
+            <p class="small text-fog mt-4">{p.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="backups" class="section band scroll-mt-24 border-t border-[var(--edge)]">
+    <div class="shell grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+      <div>
+        <h2 class="title">Backups</h2>
+        <p class="lead text-fog mt-4 max-w-sm">You run your own. They take a minute to set up.</p>
+        <p class="small text-slate mt-6 max-w-sm">
+          We don't run backups for you. One stored next to your server covers
+          mistakes, not losing the machine, so download anything you can't
+          afford to lose. When your service ends, your server and its backups
+          are permanently deleted.
+        </p>
+      </div>
+      <dl class="m-0">
+        {backups.map(([q, a]) => (
+          <div class="grid gap-1 border-t border-[var(--edge)] py-4 first:border-t-0 first:pt-0 sm:grid-cols-[8rem_1fr] sm:gap-6">
+            <dt class="instrument text-slate">{q}</dt>
+            <dd class="small m-0 text-fog">{a}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 </Layout>
