@@ -58,8 +58,11 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: brandName,
+  legalName: "Lumix Solutions LLC",
   url: siteUrl,
   logo: `${siteUrl}/icon-512.png`,
+  // search engines want a support route on the org node, not only in the footer
+  contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: links.email },
   // entity signal: ties the domain to the accounts Google already knows
   sameAs: [links.discord, links.x, links.instagram, links.tiktok, links.github],
 };
