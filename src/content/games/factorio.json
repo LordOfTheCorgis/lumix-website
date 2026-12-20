@@ -4,7 +4,7 @@
   "shortLabel": "Factorio",
   "status": "live",
   "tagline": "Headless Factorio servers that hold UPS when the factory gets silly.",
-  "description": "Factorio is bound by one fast core, so every tier runs on high-clock dedicated vCores. Bring a mod list and your factorio.com token and the server starts with your save. Bigger tiers keep a megabase moving.",
+  "description": "Factorio is bound by one fast core, so every tier runs on high-clock Ryzen vCores. Bring a mod list and your factorio.com token and the server starts with your save. Bigger tiers keep a megabase moving.",
   "logo": "../../assets/logos/factorio.webp",
   "image": "../../assets/games/factorio.jpg",
   "accent": "#f59e0b",
@@ -12,7 +12,7 @@
   "highlights": [
     "Mod portal mods with your own token",
     "Save slots and autosave you control",
-    "Dedicated vCores on RAID 1 NVMe, never oversold"
+    "A fixed vCore allowance on RAID 1 NVMe"
   ],
   "plans": [
     {

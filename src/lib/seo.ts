@@ -11,7 +11,7 @@ export const GAME_SEO: Record<string, GameSeo> = {
   fivem: {
     title: "FiveM Server Hosting with txAdmin",
     description: (from) =>
-      `FiveM server hosting from ${from} a month. Dedicated vCores, NVMe, txAdmin and MySQL ready on deploy, QBCore, ESX and vRP supported, DDoS protected.`,
+      `FiveM server hosting from ${from} a month. High-clock Ryzen vCores, NVMe, txAdmin and MySQL ready on deploy, QBCore, ESX and vRP supported, DDoS protected.`,
   },
   minecraft: {
     title: "Minecraft Server Hosting",
@@ -35,7 +35,7 @@ export const GAME_SEO: Record<string, GameSeo> = {
 export const FIVEM_FAQ = [
   {
     q: "What is the best FiveM server hosting?",
-    a: "The best host is the one that matches your player count and resource list. Look for dedicated CPU cores, because the FiveM server's main thread is the usual bottleneck, NVMe storage so restarts stay fast, DDoS protection, and a real person to talk to. Lumix FiveM plans cover all four, from a 2 GB Starter plan to a 16 GB Ultimate plan.",
+    a: "The best host is the one that matches your player count and resource list. Look for fast single-core speed, because the FiveM server's main thread is the usual bottleneck, NVMe storage so restarts stay fast, DDoS protection, and a real person to talk to. Lumix FiveM plans cover all four, from a 2 GB Starter plan to a 16 GB Ultimate plan.",
   },
   {
     q: "How much RAM does a FiveM server need?",

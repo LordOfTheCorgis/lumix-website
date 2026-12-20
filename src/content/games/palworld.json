@@ -11,7 +11,7 @@
   "mark": "PW",
   "highlights": [
     "8 GB entry, up to 32 GB for a fully built world",
-    "Dedicated vCores on RAID 1 NVMe, never oversold"
+    "A fixed vCore allowance on RAID 1 NVMe"
   ],
   "plans": [
     {
