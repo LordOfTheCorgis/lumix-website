@@ -29,6 +29,11 @@
       "note": "Where the nodes are, and your ping"
     },
     {
+      "label": "Infrastructure",
+      "href": "/infrastructure/",
+      "note": "The hardware behind your server"
+    },
+    {
       "label": "Migrate",
       "href": "/migrate/",
       "note": "Move a server from another host"
