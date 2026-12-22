@@ -62,12 +62,12 @@ const groups = [
           server. Here's what you'll be doing in it on a normal week.
         </p>
         <p class="mt-8 flex flex-wrap items-center gap-6">
-          <a href="/games/" class="btn-primary">Pick a server</a>
+          <a href="/games/" class="chamfer inline-flex items-center gap-2 bg-red px-7 py-4 font-medium text-ink transition-colors duration-150 hover:bg-red-pressed">Pick a server <span aria-hidden="true">&rarr;</span></a>
           <a href={links.docs} rel="noopener" class="small text-fog underline underline-offset-4 hover:text-paper">Read the panel docs</a>
         </p>
       </div>
 
-      <figure class="m-0 border border-[var(--edge-strong)] bg-ink">
+      <figure class="m-0 min-w-0 border border-[var(--edge-strong)] bg-ink">
         <div class="flex items-center justify-between border-b border-[var(--edge)] px-4 py-3">
           <span class="instrument text-slate">Console</span>
           <span class="instrument text-paper">Crashed</span>
