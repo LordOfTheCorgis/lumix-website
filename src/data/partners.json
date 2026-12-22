@@ -103,29 +103,5 @@
     ],
     "discord": "https://discord.gg/zamxskR2fQ",
     "logo": "centrix-development-hub.webp"
-  },
-  {
-    "name": "Elite Modification",
-    "mark": "EM",
-    "founder": "EM Team",
-    "description": "Elite Modification is back and focused on helping communities level up with premium, practical server assets. Their work is built for immersive gameplay, clean branding, and dependable performance.",
-    "services": [
-      "Livery development",
-      "EUP packages",
-      "Patches and badges",
-      "Server-sided sirens",
-      "Custom scripts",
-      "Graphics and branding",
-      "Website development",
-      "Discord bots and automation"
-    ],
-    "note": "Currently growing their support team. Open a ticket in their Discord to apply.",
-    "offer": {
-      "code": "LSXEM",
-      "text": "15% off at checkout"
-    },
-    "url": "https://elitemodification.com/",
-    "discord": "https://discord.gg/tW2Ybp5UDt",
-    "logo": "elite-modification.webp"
   }
 ]

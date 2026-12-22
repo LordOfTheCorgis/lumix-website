@@ -6,21 +6,22 @@ import Layout from "../layouts/Layout.astro";
 import { Image } from "astro:assets";
 import { partners } from "../lib/partners";
 
+// elite had the only code, so this can be 0 now. hide the discount copy then
 const withOffer = partners.filter((p) => p.offer).length;
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 ---
 
 <Layout
-  title="FiveM Partners and Discounts"
-  description={`${partners.length} FiveM studios we work alongside: EUP, liveries, MLOs, vehicles, graphics. ${withOffer} of them give Lumix customers a discount code.`}
+  title={withOffer ? "FiveM Partners and Discounts" : "FiveM Partners"}
+  description={`${partners.length} FiveM studios we work alongside: EUP, liveries, MLOs, vehicles, graphics.${withOffer ? ` ${withOffer} of them give Lumix customers a discount code.` : ""}`}
 >
   <section class="section border-b border-[var(--edge)]">
     <div class="shell">
       <h1 class="display-xl max-w-3xl">The people who fill the server<span class="text-red">.</span></h1>
       <p class="lead text-fog mt-6 max-w-xl">
         We run the box. These are the studios our customers buy the cars, the
-        uniforms, the interiors and the lighting from. Where there's a code,
-        it's yours to use at their checkout.
+        uniforms, the interiors and the lighting from.
+        {withOffer > 0 && " Where there's a code, it's yours to use at their checkout."}
       </p>
     </div>
   </section>
@@ -87,8 +88,8 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
       </ol>
 
       <p class="small text-slate mt-8 max-w-2xl">
-        Codes are redeemed with the partner, not with us. What they sell,
-        support and refund is theirs to answer for.
+        {withOffer > 0 && "Codes are redeemed with the partner, not with us. "}
+        What they sell, support and refund is theirs to answer for.
       </p>
     </div>
   </section>
