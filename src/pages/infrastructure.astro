@@ -5,9 +5,9 @@
 import Layout from "../layouts/Layout.astro";
 
 const nodes = [
-  { city: "Miami", cpu: "Ryzen 5 5600X", arch: "Zen 3", base: "3.7", boost: "4.6", ram: "128 GB", gen: "DDR4", drive: "SK hynix Gold P31" },
-  { city: "Ashburn", cpu: "Ryzen 5 7600", arch: "Zen 4", base: "3.8", boost: "5.1", ram: "128 GB", gen: "DDR5", drive: "WD Black SN850X" },
-  { city: "Dallas", cpu: "Ryzen 7 5700X", arch: "Zen 3", base: "3.4", boost: "4.6", ram: "128 GB", gen: "DDR4", drive: "WD Black SN770" },
+  { city: "Miami", cpu: "Ryzen 5 5600X", cores: "6 cores, 12 threads", arch: "Zen 3", base: "3.7", boost: "4.6", ram: "128 GB", gen: "DDR4-2666 modules", drive: "SK hynix Gold P31" },
+  { city: "Ashburn", cpu: "Ryzen 5 7600", cores: "6 cores, 12 threads", arch: "Zen 4", base: "3.8", boost: "5.1", ram: "128 GB", gen: "DDR5-4800 modules", drive: "WD Black SN850X" },
+  { city: "Dallas", cpu: "Ryzen 7 5700X", cores: "8 cores, 16 threads", arch: "Zen 3", base: "3.4", boost: "4.6", ram: "128 GB", gen: "DDR4-2666 modules", drive: "WD Black SN770" },
 ];
 
 const parts = [
@@ -61,7 +61,7 @@ const backups = [
               <span class="text-6xl font-semibold text-paper">{n.boost}</span>
               <span class="text-fog">GHz boost</span>
             </p>
-            <p class="small text-fog mt-2">AMD {n.cpu}, {n.base} GHz base</p>
+            <p class="small text-fog mt-2">AMD {n.cpu}, {n.base} GHz base, {n.cores}</p>
 
             <dl class="mt-8 grid gap-5 border-t border-[var(--edge)] pt-6">
               <div class="flex items-baseline justify-between gap-4">
