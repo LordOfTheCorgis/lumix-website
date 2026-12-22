@@ -1,15 +1,19 @@
 ---
 // every feature here was checked against the LUMI_FEATURE_ flags on the prod panel, 2026-12-21.
 // server importer, db manager and the fivem profiler are OFF there, so they stay off this page.
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
+import history from "../assets/panel/history.png";
+import files from "../assets/panel/files.png";
+import builds from "../assets/panel/builds.png";
+import schedules from "../assets/panel/schedules.png";
 import { links } from "../config";
 
-// stand-in output, labelled as an illustration on the page. not a real customer log
-const log = [
-  ["", "[  script:oxmysql] Connecting to database..."],
-  ["bad", "[  script:oxmysql] Access denied for user 'u42_city'"],
-  ["", "[     c-scripting-core] Couldn't start resource qb-core."],
-];
+const shots = [
+  [files, "Upload, edit, open SFTP or pull something back from the recycle bin.", "Panel file manager listing a FiveM server folder", false],
+  [builds, "Move between FiveM server builds with a button and see what ran before.", "Panel page listing installable FiveM builds", false],
+  [schedules, "Nightly restarts and backups start from a template.", "Panel schedule templates for restart and backup", true],
+] as const;
 
 const groups = [
   {
@@ -67,18 +71,29 @@ const groups = [
         </p>
       </div>
 
-      <figure class="m-0 min-w-0 border border-[var(--edge-strong)] bg-ink">
-        <div class="flex items-center justify-between border-b border-[var(--edge)] px-4 py-3">
-          <span class="instrument text-slate">Console</span>
-          <span class="instrument text-paper">Crashed</span>
-        </div>
-        <pre class="m-0 overflow-x-auto p-4 text-xs leading-6 text-fog">{log.map(([k, line]) => <span class:list={["block", k && "text-paper"]}>{line}</span>)}</pre>
-        <div class="border-t border-[var(--edge)] bg-[var(--edge)] p-4">
-          <p class="small m-0 text-paper">Your database refused the login.</p>
-          <p class="small m-0 mt-1 text-fog">Compare the connection string in server.cfg with the Databases tab.</p>
-        </div>
-        <figcaption class="instrument px-4 py-2 text-slate">Illustration of a crash explanation</figcaption>
+      <figure class="m-0 min-w-0">
+        <a href={history.src} class="block border border-[var(--edge-strong)]">
+          <Image src={history} alt="Panel chart of CPU, memory and player count over 24 hours" widths={[480, 800, 1342]} sizes="(min-width: 1024px) 50vw, 100vw" loading="eager" class="block h-auto w-full" />
+        </a>
+        <figcaption class="small text-slate mt-3">Players against CPU and memory, so you can tell a busy night from a leaking script.</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="section border-b border-[var(--edge)]">
+    <div class="shell">
+      <h2 class="title">The actual panel</h2>
+      <p class="small text-slate mt-3">Screens from one of our own FiveM servers. Tap any of them for full size.</p>
+      <div class="mt-10 grid gap-10 lg:grid-cols-2">
+        {shots.map(([img, caption, alt, wide]) => (
+          <figure class:list={["m-0 min-w-0", wide && "lg:col-span-2"]}>
+            <a href={img.src} class="block border border-[var(--edge-strong)]">
+              <Image src={img} alt={alt} widths={[480, 800, 1342]} sizes={wide ? "100vw" : "(min-width: 1024px) 50vw, 100vw"} class="block h-auto w-full" />
+            </a>
+            <figcaption class="small text-fog mt-3">{caption}</figcaption>
+          </figure>
+        ))}
+      </div>
     </div>
   </section>
 
