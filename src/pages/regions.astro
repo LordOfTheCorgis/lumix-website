@@ -6,7 +6,8 @@ import { getCollection } from "astro:content";
 import { byFeatured } from "../lib/gameOrder";
 import PingTest from "../components/PingTest.astro";
 import Globe from "../components/Globe.astro";
-import { HOSTING, MITIGATION } from "../lib/locations";
+import { HOSTING } from "../lib/locations";
+import { DDOS } from "../lib/ddos";
 import { links } from "../config";
 
 const games = (await getCollection("games"))
@@ -74,10 +75,7 @@ const open = HOSTING.filter((r) => !r.soldOut);
       </div>
 
       <p class="small text-fog mt-8 max-w-2xl">
-        Attack traffic gets scrubbed before it reaches any of these, at{" "}
-        {MITIGATION.length} points from {MITIGATION[0].city} to {MITIGATION[MITIGATION.length - 1].city}.
-        A flood aimed at your server hits a scrubbing centre first and the
-        clean part carries on.
+        {DDOS}
       </p>
     </div>
   </section>

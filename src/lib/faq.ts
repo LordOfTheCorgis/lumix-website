@@ -4,6 +4,7 @@
 // backup lines drift the most
 import { promo, botHosting } from "../config";
 import { HOSTING } from "./locations";
+import { DDOS } from "./ddos";
 import { faqSchema } from "./schemas.mjs";
 import faqJson from "../data/faq.json";
 
@@ -18,6 +19,7 @@ export interface Faq {
 
 // answers can hold tokens so they can't drift from the data behind them
 const tokens: Record<string, string> = {
+  ddos: DDOS,
   fullNote: full.length ? ` ${full.join(" and ")} ${full.length > 1 ? "are" : "is"} full right now, so new servers go in ${open.join(" or ")}.` : "",
   promoCode: promo.code,
   promoPercent: String(promo.percent),

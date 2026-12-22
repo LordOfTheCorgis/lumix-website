@@ -9,7 +9,7 @@
   },
   {
     "q": "Is DDoS protection included?",
-    "a": "On every plan, at no extra cost. Attack traffic is scrubbed upstream at mitigation points around the world before it reaches your server, so a hit on you is dropped there and your players don't notice."
+    "a": "{ddos}"
   },
   {
     "q": "What comes with every plan?",
