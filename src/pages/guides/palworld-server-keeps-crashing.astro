@@ -17,7 +17,7 @@ import Guide from "../../components/Guide.astro";
 
   <h2>How Much Memory It Needs</h2>
   <p>
-    Pocketpair's <a href="https://docs.palworldgame.com/getting-started/requirements">server requirements</a> list 16 GB of RAM and suggest more than 32 GB for bigger setups. They also say 8 GB will boot, with a higher chance of crashing when memory runs out. If you run the 8 GB plan, treat it as a small friends server and restart it often.
+    Pocketpair's <a href="https://docs.palworldgame.com/getting-started/requirements">server requirements</a> list 16 GB of RAM and suggest more than 32 GB for bigger setups. They also say 8 GB will boot, with a higher chance of crashing when memory runs out. Our smallest Palworld plan is 8 GB. If you run it, treat it as a small friends server and restart it often.
   </p>
 
   <h2>Restart on a Schedule</h2>
@@ -35,6 +35,8 @@ import Guide from "../../components/Guide.astro";
     <li>Watch the memory graph in the panel. A crash at the top of the graph is a memory problem. A crash with room to spare is something else.</li>
     <li>Take a backup before you change anything, so a bad edit or a damaged save costs you hours instead of the world.</li>
     <li>Settings live in <code>Pal/Saved/Config/LinuxServer/PalWorldSettings.ini</code>. Stop the server before editing it. Editing DefaultPalWorldSettings.ini does nothing.</li>
+    <li>Server name, description, passwords and max players are written into that file from the Startup tab at every boot, so change those there.</li>
+    <li>Reinstalling the server puts a default settings file in place. Your old one is kept beside it with a date in the name.</li>
     <li>Turning invaders off (<code>bEnableInvaderEnemy=False</code>) is a common suggestion for slowing memory growth. It does not stop it.</li>
     <li>Read the console from the last start. The lines right before the crash are the ones to send to support.</li>
   </ul>
