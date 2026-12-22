@@ -66,7 +66,7 @@ const TABS = {
       { key: "lat", label: "Latitude", kind: "num" },
       { key: "lng", label: "Longitude", kind: "num" },
       { key: "serves", label: "Who it serves", kind: "area", wide: true },
-      { key: "pingUrl", label: "Ping URL", wide: true, hint: "https://node-ip/ . A refused connection still times right." },
+      { key: "pingUrl", label: "Ping URL", wide: true, hint: "https://node-name.lumixsolutions.org:8080/ . Must answer HTTPS, Windows times out on refused." },
       {
         key: "vms", label: "VM names, one per line", kind: "area", wide: true,
         hint: "Names only. IPs stay out of the repo on purpose.",
