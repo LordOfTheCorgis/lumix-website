@@ -1,0 +1,109 @@
+---
+// built from two tickets we actually worked. customer details stay out, keep it that way.
+import Layout from "../../layouts/Layout.astro";
+
+const siteUrl = "https://lumixsolutions.org";
+const published = "2026-12-21";
+const title = "FiveM Stuck on Awaiting Scripts: Two Causes and Fixes";
+const description =
+  "Players stuck on Awaiting scripts when joining your FiveM server? Check for a missing spawn resource and oversized streamed assets. Fixes from real servers.";
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  datePublished: published,
+  dateModified: published,
+  author: { "@type": "Organization", name: "Lumix Solutions" },
+  publisher: { "@type": "Organization", name: "Lumix Solutions", logo: { "@type": "ImageObject", url: `${siteUrl}/icon-512.png` } },
+  mainEntityOfPage: `${siteUrl}/guides/fivem-awaiting-scripts/`,
+};
+const basics = `ensure mapmanager
+ensure spawnmanager
+ensure sessionmanager
+ensure basic-gamemode
+ensure fivem-map-skater`;
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  breadcrumbs={[{ name: "FiveM Awaiting Scripts", path: "/guides/fivem-awaiting-scripts/" }]}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+
+  <section class="section border-b border-[var(--edge)]">
+    <div class="shell">
+      <p class="instrument text-fog">Guide · FiveM</p>
+      <h1 class="display-xl mt-4 max-w-3xl">FiveM Stuck on Awaiting Scripts</h1>
+      <p class="lead text-fog mt-6 max-w-xl">
+        Short answer: if nobody ever spawns, look for a missing spawn resource
+        in server.cfg. If players sit there for minutes and then give up, look
+        at how much your server makes them download. We have fixed or traced
+        both on servers we host.
+      </p>
+    </div>
+  </section>
+
+  <article class="section">
+    <div class="shell max-w-3xl space-y-12">
+      <div>
+        <h2 class="title">Cause 1: Nothing Spawns the Player</h2>
+        <p class="small text-fog mt-4 max-w-prose">
+          On one server the config inside txData never started basic-gamemode
+          or a map. The server booted and showed no obvious error, but nothing
+          ever told a joining player to spawn. Adding the lines fixed it.
+        </p>
+        <p class="small text-fog mt-4 max-w-prose">
+          On a plain server built from cfx-server-data, your server.cfg should
+          start these:
+        </p>
+        <pre class="small mt-4 overflow-x-auto border border-[var(--edge)] p-4 text-paper"><code>{basics}</code></pre>
+        <p class="small text-fog mt-4 max-w-prose">
+          Edit the server.cfg your server really loads. Under txAdmin that is
+          usually the one inside your txData folder. QBCore and ESX servers
+          handle spawning with their own resources, so do not paste these lines
+          over a framework setup. Check instead that the framework core and its
+          spawn resources start without errors in the console.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="title">Cause 2: Too Much to Download</h2>
+        <p class="small text-fog mt-4 max-w-prose">
+          Another server streamed 2.4 GB of assets and logged 277 oversized
+          asset warnings, mostly single texture and model files between 32 and
+          64 MB in vehicle, uniform and weapon packs. Players have to pull all
+          of that before scripts start. The txAdmin log showed them joining and
+          quitting anywhere from 40 seconds to 5 minutes later.
+        </p>
+        <ul class="small text-fog mt-4 max-w-prose list-disc space-y-2 pl-5">
+          <li>Search your console for "Oversized assets". Each warning names the resource and file.</li>
+          <li>Compress the textures in those files, or replace the pack with a lighter one.</li>
+          <li>Stop ensuring packs nobody uses. Every one still costs each new player a download.</li>
+          <li>Join with a clean cache to see what a first time player sees.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="title">Still Stuck</h2>
+        <p class="small text-fog mt-4 max-w-prose">
+          Read the server console from the moment you restart, and the client
+          console with F8 while you wait. The last resource mentioned before it
+          hangs is the first one to test by removing it. For sizing, see
+          <a href="/guides/fivem-server-requirements/" class="text-paper underline underline-offset-4">how much RAM and CPU a FiveM server needs</a>.
+        </p>
+        <div class="mt-8">
+          <a
+            href="/games/fivem/"
+            class="chamfer inline-flex items-center gap-2 bg-red px-7 py-4 font-medium text-ink transition-colors duration-150 hover:bg-red-pressed"
+          >
+            See FiveM Server Hosting Plans
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+</Layout>
