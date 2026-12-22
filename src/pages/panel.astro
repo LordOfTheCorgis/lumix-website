@@ -1,0 +1,100 @@
+---
+// every feature here was checked against the LUMI_FEATURE_ flags on the prod panel, 2026-12-21.
+// server importer, db manager and the fivem profiler are OFF there, so they stay off this page.
+import Layout from "../layouts/Layout.astro";
+import { links } from "../config";
+
+// stand-in output, labelled as an illustration on the page. not a real customer log
+const log = [
+  ["", "[  script:oxmysql] Connecting to database..."],
+  ["bad", "[  script:oxmysql] Access denied for user 'u42_city'"],
+  ["", "[     c-scripting-core] Couldn't start resource qb-core."],
+];
+
+const groups = [
+  {
+    title: "When it breaks",
+    items: [
+      ["Live console", "Read output as it happens and send commands without SSH or a remote desktop."],
+      ["Crash explanations", "Known crashes come with a plain-language cause. Ones we don't recognise point you to a ticket."],
+      ["Crash email", "Get told when your server goes down, not when your players tell you."],
+      ["Resource graphs", "CPU, memory and network over time, so a slow evening has a shape you can look at."],
+    ],
+  },
+  {
+    title: "Your files",
+    items: [
+      ["File manager and SFTP", "Edit in the browser, or open your SFTP client straight from the panel."],
+      ["Recycle bin", "A deleted file goes to the bin first, so one wrong click isn't the end of it."],
+      ["Backups", "Run one on demand or on a schedule, and restore from the same tab."],
+      ["Safety backups", "Risky changes, like swapping server software, take a backup before they start."],
+    ],
+  },
+  {
+    title: "FiveM, set up for you",
+    items: [
+      ["Setup wizard", "License key, server name and slot count in a form instead of a config hunt."],
+      ["txAdmin ready", "txAdmin gets its own port on your server automatically."],
+      ["MySQL databases", "Create one and copy the connection details for oxmysql."],
+    ],
+  },
+  {
+    title: "Running it with a team",
+    items: [
+      ["Role presets for subusers", "Invite your developer or staff with the access that job needs. Your billing details stay in a separate system."],
+      ["Schedules", "Start from a template for restarts and backups, in your server's own time zone."],
+      ["Change what runs", "Switch Java or app runtimes, or move Terraria between TShock and Vanilla, from the panel."],
+    ],
+  },
+];
+---
+
+<Layout
+  title="Lumi-Panel Game Server Control Panel"
+  description="Lumi-Panel is the control panel on every Lumix server: live console, crash explanations, file manager and SFTP, backups, a FiveM setup wizard and subuser roles."
+>
+  <section class="section border-b border-[var(--edge)]">
+    <div class="shell grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <div>
+        <h1 class="display-xl">Run the server, not the setup<span class="text-red">.</span></h1>
+        <p class="lead text-fog mt-6 max-w-xl">
+          Lumi-Panel is our build of Pterodactyl, and it comes with every
+          server. Here's what you'll be doing in it on a normal week.
+        </p>
+        <p class="mt-8 flex flex-wrap items-center gap-6">
+          <a href="/games/" class="btn-primary">Pick a server</a>
+          <a href={links.docs} rel="noopener" class="small text-fog underline underline-offset-4 hover:text-paper">Read the panel docs</a>
+        </p>
+      </div>
+
+      <figure class="m-0 border border-[var(--edge-strong)] bg-ink">
+        <div class="flex items-center justify-between border-b border-[var(--edge)] px-4 py-3">
+          <span class="instrument text-slate">Console</span>
+          <span class="instrument text-paper">Crashed</span>
+        </div>
+        <pre class="m-0 overflow-x-auto p-4 text-xs leading-6 text-fog">{log.map(([k, line]) => <span class:list={["block", k && "text-paper"]}>{line}</span>)}</pre>
+        <div class="border-t border-[var(--edge)] bg-[var(--edge)] p-4">
+          <p class="small m-0 text-paper">Your database refused the login.</p>
+          <p class="small m-0 mt-1 text-fog">Compare the connection string in server.cfg with the Databases tab.</p>
+        </div>
+        <figcaption class="instrument px-4 py-2 text-slate">Illustration of a crash explanation</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  {groups.map((g, i) => (
+    <section class:list={["section", i % 2 === 1 && "band border-y border-[var(--edge)]"]}>
+      <div class="shell grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <h2 class="title">{g.title}</h2>
+        <dl class="m-0">
+          {g.items.map(([name, what]) => (
+            <div class="grid gap-1 border-t border-[var(--edge)] py-4 first:border-t-0 first:pt-0 sm:grid-cols-[13rem_1fr] sm:gap-6">
+              <dt class="text-paper">{name}</dt>
+              <dd class="small m-0 text-fog">{what}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  ))}
+</Layout>
