@@ -103,5 +103,20 @@
     ],
     "discord": "https://discord.gg/zamxskR2fQ",
     "logo": "centrix-development-hub.webp"
+  },
+  {
+    "name": "Authentic Visuals",
+    "mark": "AV",
+    "founder": "AV",
+    "description": "Authentic Visuals specializes in realistic, performance-friendly graphics mods for FiveM, focused on natural lighting. Their mission is to continually improve and refine their visuals for everyone to enjoy.",
+    "services": [
+      "High-quality ENB graphics",
+      "Custom mod packs",
+      "Realistic lighting enhancements",
+      "Optimized performance",
+      "Constant updates & improvements"
+    ],
+    "discord": "https://discord.gg/paNScBDTpv",
+    "logo": "authentic-visuals.webp"
   }
 ]
