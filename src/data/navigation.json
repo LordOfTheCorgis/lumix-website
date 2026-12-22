@@ -29,6 +29,11 @@
       "note": "Where the nodes are, and your ping"
     },
     {
+      "label": "Lumi-Panel",
+      "href": "/panel/",
+      "note": "What you manage your server with"
+    },
+    {
       "label": "Infrastructure",
       "href": "/infrastructure/",
       "note": "The hardware behind your server"

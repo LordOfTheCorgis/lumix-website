@@ -1,0 +1,115 @@
+---
+// every feature here was checked against the LUMI_FEATURE_ flags on the prod panel, 2026-12-21.
+// server importer, db manager and the fivem profiler are OFF there, so they stay off this page.
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import history from "../assets/panel/history.png";
+import files from "../assets/panel/files.png";
+import builds from "../assets/panel/builds.png";
+import schedules from "../assets/panel/schedules.png";
+import { links } from "../config";
+
+const shots = [
+  [files, "Upload, edit, open SFTP or pull something back from the recycle bin.", "Panel file manager listing a FiveM server folder", false],
+  [builds, "Move between FiveM server builds with a button and see what ran before.", "Panel page listing installable FiveM builds", false],
+  [schedules, "Nightly restarts and backups start from a template.", "Panel schedule templates for restart and backup", true],
+] as const;
+
+const groups = [
+  {
+    title: "When it breaks",
+    items: [
+      ["Live console", "Read output as it happens and send commands without SSH or a remote desktop."],
+      ["Crash explanations", "Known crashes come with a plain-language cause. Ones we don't recognise point you to a ticket."],
+      ["Crash email", "Get told when your server goes down, not when your players tell you."],
+      ["Resource graphs", "CPU, memory and network over time, so a slow evening has a shape you can look at."],
+    ],
+  },
+  {
+    title: "Your files",
+    items: [
+      ["File manager and SFTP", "Edit in the browser, or open your SFTP client straight from the panel."],
+      ["Recycle bin", "A deleted file goes to the bin first, so one wrong click isn't the end of it."],
+      ["Backups", "Run one on demand or on a schedule, and restore from the same tab."],
+      ["Safety backups", "Risky changes, like swapping server software, take a backup before they start."],
+    ],
+  },
+  {
+    title: "FiveM, set up for you",
+    items: [
+      ["Setup wizard", "License key, server name and slot count in a form instead of a config hunt."],
+      ["txAdmin ready", "txAdmin gets its own port on your server automatically."],
+      ["MySQL databases", "Create one and copy the connection details for oxmysql."],
+    ],
+  },
+  {
+    title: "Running it with a team",
+    items: [
+      ["Role presets for subusers", "Invite your developer or staff with the access that job needs. Your billing details stay in a separate system."],
+      ["Schedules", "Start from a template for restarts and backups, in your server's own time zone."],
+      ["Change what runs", "Switch Java or app runtimes, or move Terraria between TShock and Vanilla, from the panel."],
+    ],
+  },
+];
+---
+
+<Layout
+  title="Lumi-Panel Game Server Control Panel"
+  description="Lumi-Panel is the control panel on every Lumix server: live console, crash explanations, file manager and SFTP, backups, a FiveM setup wizard and subuser roles."
+>
+  <section class="section border-b border-[var(--edge)]">
+    <div class="shell grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <div>
+        <h1 class="display-xl">Run the server, not the setup<span class="text-red">.</span></h1>
+        <p class="lead text-fog mt-6 max-w-xl">
+          Lumi-Panel is our build of Pterodactyl, and it comes with every
+          server. Here's what you'll be doing in it on a normal week.
+        </p>
+        <p class="mt-8 flex flex-wrap items-center gap-6">
+          <a href="/games/" class="chamfer inline-flex items-center gap-2 bg-red px-7 py-4 font-medium text-ink transition-colors duration-150 hover:bg-red-pressed">Pick a server <span aria-hidden="true">&rarr;</span></a>
+          <a href={links.docs} rel="noopener" class="small text-fog underline underline-offset-4 hover:text-paper">Read the panel docs</a>
+        </p>
+      </div>
+
+      <figure class="m-0 min-w-0">
+        <a href={history.src} class="block border border-[var(--edge-strong)]">
+          <Image src={history} alt="Panel chart of CPU, memory and player count over 24 hours" widths={[480, 800, 1342]} sizes="(min-width: 1024px) 50vw, 100vw" loading="eager" class="block h-auto w-full" />
+        </a>
+        <figcaption class="small text-slate mt-3">Players against CPU and memory, so you can tell a busy night from a leaking script.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section border-b border-[var(--edge)]">
+    <div class="shell">
+      <h2 class="title">The actual panel</h2>
+      <p class="small text-slate mt-3">Screens from one of our own FiveM servers. Tap any of them for full size.</p>
+      <div class="mt-10 grid gap-10 lg:grid-cols-2">
+        {shots.map(([img, caption, alt, wide]) => (
+          <figure class:list={["m-0 min-w-0", wide && "lg:col-span-2"]}>
+            <a href={img.src} class="block border border-[var(--edge-strong)]">
+              <Image src={img} alt={alt} widths={[480, 800, 1342]} sizes={wide ? "100vw" : "(min-width: 1024px) 50vw, 100vw"} class="block h-auto w-full" />
+            </a>
+            <figcaption class="small text-fog mt-3">{caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {groups.map((g, i) => (
+    <section class:list={["section", i % 2 === 1 && "band border-y border-[var(--edge)]"]}>
+      <div class="shell grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <h2 class="title">{g.title}</h2>
+        <dl class="m-0">
+          {g.items.map(([name, what]) => (
+            <div class="grid gap-1 border-t border-[var(--edge)] py-4 first:border-t-0 first:pt-0 sm:grid-cols-[13rem_1fr] sm:gap-6">
+              <dt class="text-paper">{name}</dt>
+              <dd class="small m-0 text-fog">{what}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  ))}
+</Layout>
