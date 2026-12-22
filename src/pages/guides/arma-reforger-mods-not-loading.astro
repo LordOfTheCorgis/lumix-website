@@ -25,13 +25,14 @@ const mods = `"game": {
   <h2>Where Mods Go</h2>
   <p>The <code>mods</code> list sits inside the <code>game</code> block. Add it to the block you already have. Do not create a second one.</p>
   <pre><code>{mods}</code></pre>
-  <p>Copy each ID exactly from the mod's Workshop page. If you pin a <code>version</code> and the author has moved on, remove it and try again.</p>
+  <p>Copy each ID exactly from the mod's Workshop page. Leave <code>version</code> out and the server downloads the current one. If you pin a version and the author has moved on, remove it and try again.</p>
 
   <h2>Check the File Is Valid</h2>
   <ul>
     <li>Paste it into a JSON validator. Trailing commas after the last mod are the classic mistake.</li>
     <li>Stop the server before editing, then start it again.</li>
-    <li>If the console says the server config has errors, remove every mod and confirm it boots clean. Add them back a few at a time to find the bad one.</li>
+    <li>A broken file stops the server with <code>There are errors in server config!</code>. The line above it gives the line and character of the mistake.</li>
+    <li>If it still will not boot, remove every mod and confirm it starts clean. Add them back a few at a time to find the bad one.</li>
     <li>A mod that was unpublished or made private cannot download. Check its page still opens.</li>
   </ul>
 
