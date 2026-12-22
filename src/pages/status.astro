@@ -119,7 +119,7 @@ const regions = HOSTING.filter((r) => r.pingUrl).map((r) => ({
         ))}
       </ul>
       <p class="small text-slate mt-8 max-w-2xl">
-        Checked every five minutes from GitHub's network, not from your browser.
+        Checked a few times a day from GitHub's network, not from your browser.
         Each cell is one day: green when every check passed, grey when some
         failed, red when most did. Empty cells mean no checks ran that day.
       </p>
@@ -270,9 +270,9 @@ const regions = HOSTING.filter((r) => r.pingUrl).map((r) => ({
     summary.textContent = `${pct}% up, last 30 days · since ${since}`;
   }
 
-  // the collector runs every 5 min. if the newest check is older than this,
+  // github runs the job every 3 to 10 hours whatever the cron says. past this,
   // the job has stopped and the strips would be lying about the present
-  const STALE_MS = 30 * 60 * 1000;
+  const STALE_MS = 24 * 60 * 60 * 1000;
 
   async function load() {
     try {

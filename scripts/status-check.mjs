@@ -1,4 +1,4 @@
-// Runs in GitHub Actions every five minutes (.github/workflows/status.yml).
+// Runs in GitHub Actions on a schedule that asks for five minutes and gets hours (.github/workflows/status.yml).
 // Checks each region's node once, folds the result into status.json, writes
 // it back. The workflow commits that file to the `status-data` branch and
 // /status reads it from raw.githubusercontent.com.
@@ -26,8 +26,8 @@ const locations = JSON.parse(readFileSync(join(here, "..", "src", "data", "locat
 const targets = locations
   .filter((r) => r.pingUrl)
   .map((r) => {
-    const { hostname } = new URL(r.pingUrl);
-    return { id: r.slug, host: hostname, port: 443 };
+    const { hostname, port } = new URL(r.pingUrl);
+    return { id: r.slug, host: hostname, port: Number(port) || 443 };
   });
 
 // refused is an answer. a timeout is the only thing we call down.
