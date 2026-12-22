@@ -2,6 +2,8 @@
 // stays alone. title is what ranks, the on-page h1 stays g.label.
 // descriptions are built with the live entry price so they can't go stale
 // when the yaml changes. keep them under ~160 chars or google rewrites them.
+import { DDOS } from "./ddos";
+
 export interface GameSeo {
   title: string;
   description: (from: string) => string;
@@ -55,7 +57,7 @@ export const FIVEM_FAQ = [
   },
   {
     q: "Is FiveM hosting protected from DDoS attacks?",
-    a: "Yes, on every plan at no extra cost. Attack traffic is scrubbed upstream before it reaches your server.",
+    a: DDOS,
   },
   {
     q: "Can I move my existing FiveM server to Lumix?",

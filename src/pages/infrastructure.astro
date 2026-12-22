@@ -3,6 +3,7 @@
 // clock speeds are AMD's published ratings, re-check them when a chip changes.
 // no "dedicated" or "never oversold" on purpose: vCores are unpinned threads.
 import Layout from "../layouts/Layout.astro";
+import { DDOS } from "../lib/ddos";
 
 const nodes = [
   { city: "Miami", cpu: "Ryzen 5 5600X", cores: "6 cores, 12 threads", arch: "Zen 3", base: "3.7", boost: "4.6", ram: "128 GB", gen: "DDR4-2666 modules", drive: "SK hynix Gold P31" },
@@ -134,6 +135,13 @@ const backups = [
           </article>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section id="ddos" class="section scroll-mt-24 border-t border-[var(--edge)]">
+    <div class="shell grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+      <h2 class="title">DDoS Protection</h2>
+      <p class="lead text-fog">{DDOS}</p>
     </div>
   </section>
 

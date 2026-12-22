@@ -12,8 +12,8 @@ export type Location = z.infer<typeof locationSchema>;
 // west to east. a bad row fails the build, same as a bad game yaml
 export const HOSTING: Location[] = locationsSchema.parse(hosting);
 
-// scrubbing points. page never names providers (evan's call) so region is a
-// flat label. for whoever asks: cosmicguard has six PoPs (LA, dallas, ashburn,
+// scrubbing points. the globe uses a flat region label,
+// providers are named in ddos.ts. for whoever asks: cosmicguard has six PoPs (LA, dallas, ashburn,
 // london, amsterdam, frankfurt), cloudflare magic transit scrubs everywhere so
 // the rest are its big hubs. dallas/ashburn skipped, a paper dot under a red
 // one is invisible. west to east then south
