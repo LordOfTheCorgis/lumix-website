@@ -1,0 +1,40 @@
+---
+import Guide from "../../components/Guide.astro";
+---
+
+<Guide
+  slug="minecraft-cant-keep-up"
+  game="Minecraft"
+  gamePage="/games/minecraft/"
+  heading="Can't Keep Up: Is the Server Overloaded?"
+  title="Minecraft Can't Keep Up: Find the Lag Before Upgrading"
+  description="What the Minecraft Can't keep up warning means, how to read TPS and MSPT, how to profile with spark, and which settings to lower first."
+  published="2026-12-21"
+>
+  <Fragment slot="lead">
+    Short answer: the server fell behind on its ticks. One warning after a restart is normal. A steady stream of them means something is taking too long, and a profiler will tell you what.
+  </Fragment>
+
+  <h2>TPS and MSPT</h2>
+  <p>
+    Minecraft aims for 20 ticks per second, which gives each tick 50 milliseconds. MSPT is how long ticks really take. Under 50 is healthy. Over 50 and TPS drops, which players feel as rubber banding and delayed block breaks.
+  </p>
+
+  <h2>Profile It</h2>
+  <p>Paper 1.21 and newer ships with spark. Run this while the lag is happening, not after:</p>
+  <pre><code>/spark profiler start --timeout 600</code></pre>
+  <p>After ten minutes it gives you a link. Open it and look for the plugin or entity type taking the most time. <code>/spark tps</code> shows the current numbers without a full profile.</p>
+
+  <h2>What to Lower First</h2>
+  <ul>
+    <li><code>simulation-distance</code> in server.properties controls how far from players things keep ticking. The default is 10. Try 6 to 8.</li>
+    <li><code>view-distance</code> controls how much world is sent to players. Lower it if chunks are the cost.</li>
+    <li>Thin out large mob farms and piles of dropped items.</li>
+    <li>Update or remove the plugin your profile points at.</li>
+  </ul>
+
+  <h2>When More Hardware Helps</h2>
+  <p>
+    The main tick loop runs on one thread, so extra cores do little for a single slow plugin or farm. More RAM helps when the server is running out of it, which looks like long garbage collection pauses. Profile first, then decide.
+  </p>
+</Guide>

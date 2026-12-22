@@ -1,0 +1,47 @@
+---
+import Guide from "../../components/Guide.astro";
+
+const mods = `"game": {
+  "mods": [
+    { "modId": "PASTE_THE_WORKSHOP_ID", "name": "Mod name" },
+    { "modId": "PASTE_THE_NEXT_ID", "name": "Second mod" }
+  ]
+}`;
+---
+
+<Guide
+  slug="arma-reforger-mods-not-loading"
+  game="Arma Reforger"
+  gamePage="/games/arma-reforger/"
+  heading="Arma Reforger Mods Not Loading"
+  title="Arma Reforger Mods Not Loading: Fixing config.json"
+  description="Arma Reforger server ignoring your mods or refusing to start? Check config.json syntax, where the mods list goes, and which settings the panel overwrites."
+  published="2026-12-21"
+>
+  <Fragment slot="lead">
+    Short answer: most of the time it is config.json. One missing comma stops the server, and a mods list in the wrong place gets ignored.
+  </Fragment>
+
+  <h2>Where Mods Go</h2>
+  <p>The <code>mods</code> list sits inside the <code>game</code> block. Add it to the block you already have. Do not create a second one.</p>
+  <pre><code>{mods}</code></pre>
+  <p>Copy each ID exactly from the mod's Workshop page. If you pin a <code>version</code> and the author has moved on, remove it and try again.</p>
+
+  <h2>Check the File Is Valid</h2>
+  <ul>
+    <li>Paste it into a JSON validator. Trailing commas after the last mod are the classic mistake.</li>
+    <li>Stop the server before editing, then start it again.</li>
+    <li>If the console says the server config has errors, remove every mod and confirm it boots clean. Add them back a few at a time to find the bad one.</li>
+    <li>A mod that was unpublished or made private cannot download. Check its page still opens.</li>
+  </ul>
+
+  <h2>Settings the Panel Overwrites</h2>
+  <p>
+    On Lumix servers some values in config.json are filled in from the Startup tab every time the server boots: server name, passwords, scenario ID, max players, visibility and BattlEye. Editing those in the file does nothing lasting. Change them on the Startup tab. Your mods list is left alone.
+  </p>
+
+  <h2>Changing Scenario for a Modded Map</h2>
+  <p>
+    A map mod does not switch the map by itself. The server prints the scenarios it can see in the console while starting. Copy the full ID, including the part in braces, into the Scenario ID field on the Startup tab.
+  </p>
+</Guide>

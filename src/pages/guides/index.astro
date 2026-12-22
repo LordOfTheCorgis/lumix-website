@@ -1,0 +1,44 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+// add the row here when you add a guide, nothing picks them up automatically
+const guides = [
+  ["FiveM", "fivem-server-requirements", "How Much RAM and CPU Does a FiveM Server Need?"],
+  ["FiveM", "fivem-awaiting-scripts", "FiveM Stuck on Awaiting Scripts"],
+  ["Palworld", "palworld-server-keeps-crashing", "Palworld Server Keeps Crashing"],
+  ["Arma Reforger", "arma-reforger-mods-not-loading", "Arma Reforger Mods Not Loading"],
+  ["Hytale", "hytale-server-cannot-connect", "Cannot Connect to Your Hytale Server"],
+  ["Terraria", "tshock-vs-vanilla-terraria", "TShock or Vanilla Terraria"],
+  ["Minecraft", "minecraft-cant-keep-up", "Can't Keep Up: Is the Server Overloaded?"],
+];
+---
+
+<Layout
+  title="Game Server Guides"
+  description="Fixes and sizing advice for FiveM, Minecraft, Palworld, Arma Reforger, Hytale and Terraria servers, written by the people who host them."
+  breadcrumbs={[{ name: "Guides", path: "/guides/" }]}
+>
+  <section class="section border-b border-[var(--edge)]">
+    <div class="shell">
+      <p class="instrument text-fog">Guides</p>
+      <h1 class="display-xl mt-4 max-w-3xl">When Your Server Misbehaves</h1>
+      <p class="lead text-fog mt-6 max-w-xl">
+        Fixes and sizing advice for the games we host. Panel how-tos live in the
+        <a href="https://docs.lumixsolutions.org" class="text-paper underline underline-offset-4">docs</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <ul class="shell max-w-3xl">
+      {guides.map(([game, slug, name]) => (
+        <li class="border-b border-[var(--edge)]">
+          <a href={`/guides/${slug}/`} class="flex flex-col gap-1 py-5 transition-colors hover:text-red sm:flex-row sm:items-baseline sm:gap-6">
+            <span class="instrument text-fog sm:w-40 sm:shrink-0">{game}</span>
+            <span class="font-medium text-paper">{name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>

@@ -1,0 +1,32 @@
+---
+import Guide from "../../components/Guide.astro";
+---
+
+<Guide
+  slug="tshock-vs-vanilla-terraria"
+  game="Terraria"
+  gamePage="/games/terraria/"
+  heading="TShock or Vanilla Terraria"
+  title="TShock vs Vanilla Terraria: Versions and .NET Errors"
+  description="Which Terraria server to run, why players get a version mismatch after a game update, and how to fix TShock asking you to install .NET."
+  published="2026-12-21"
+>
+  <Fragment slot="lead">
+    Short answer: run TShock if you want permissions, anti-grief tools and plugins. Run vanilla if your players are on a Terraria version TShock has not caught up to.
+  </Fragment>
+
+  <h2>Version Mismatches</h2>
+  <p>
+    TShock always trails the game by some amount. As of December 2026 the latest release, <a href="https://github.com/Pryaxis/TShock/releases/tag/v6.2.1">TShock 6.2.1</a>, supports Terraria 1.4.5.8, while the vanilla server already goes up to 1.4.6.2. If your game has updated past TShock, players cannot join until TShock releases a build or you switch to vanilla.
+  </p>
+
+  <h2>Switching on Lumix</h2>
+  <p>
+    Terraria servers have a Terraria tab in the panel where you pick TShock or vanilla and a version. It reinstalls the server software and keeps your files, and both load the same world file. Take a backup first anyway. TShock features such as groups, regions and plugins do not apply while you run vanilla.
+  </p>
+
+  <h2>"You Must Install .NET"</h2>
+  <p>
+    A newer TShock on an older runtime will not start, and the console asks you to install .NET. We have fixed exactly this on a customer server: the fix was moving it to the Dotnet 9 Docker image, which you can pick on the Startup tab. No reinstall was needed.
+  </p>
+</Guide>

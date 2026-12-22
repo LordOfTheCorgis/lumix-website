@@ -1,0 +1,38 @@
+---
+import Guide from "../../components/Guide.astro";
+---
+
+<Guide
+  slug="hytale-server-cannot-connect"
+  game="Hytale"
+  gamePage="/games/hytale/"
+  heading="Cannot Connect to Your Hytale Server"
+  title="Hytale Server Won't Let Players Join: What to Check"
+  description="Hytale server online but nobody can join? Check authentication, the UDP port, version mismatches after an update, and memory."
+  published="2026-12-21"
+>
+  <Fragment slot="lead">
+    Short answer: check that the server is signed in, that players use the right port, and that the server has updated since the game did.
+  </Fragment>
+
+  <h2>Sign the Server In</h2>
+  <p>A new Hytale server has to be linked to a Hytale account before players can connect properly. In the console, run:</p>
+  <pre><code>/auth login device</code></pre>
+  <p>Open the link it prints, enter the code and approve it. Watch the console for confirmation.</p>
+
+  <h2>Update After a Game Patch</h2>
+  <p>
+    Lumix Hytale servers do not update on their own, so a patch cannot change your server in the middle of a session. When players update and can no longer join, open the Startup tab, turn on Allow Update and restart. Back up first. Turn it off again if you want to stay on that version.
+  </p>
+
+  <h2>Use the Right Address</h2>
+  <ul>
+    <li>Hytale uses UDP, not TCP. Generic "port open" checkers that test TCP will tell you nothing.</li>
+    <li>Give players the full address from your panel, including the port. Yours may not be the default 5520.</li>
+  </ul>
+
+  <h2>Memory</h2>
+  <p>
+    Published setup guides put the floor at about 4 GB. Every player exploring a different direction loads more world, so lower the view distance before you assume you need a bigger plan.
+  </p>
+</Guide>

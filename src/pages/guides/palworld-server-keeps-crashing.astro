@@ -1,0 +1,41 @@
+---
+import Guide from "../../components/Guide.astro";
+---
+
+<Guide
+  slug="palworld-server-keeps-crashing"
+  game="Palworld"
+  gamePage="/games/palworld/"
+  heading="Palworld Server Keeps Crashing"
+  title="Palworld Server Keeps Crashing: Memory and Restarts"
+  description="Why a Palworld dedicated server slows down and crashes after hours online, how much memory it needs, and how to schedule restarts that save first."
+  published="2026-12-21"
+>
+  <Fragment slot="lead">
+    Short answer: check memory first. A Palworld server that runs fine after a restart and falls over hours later is usually running out of it.
+  </Fragment>
+
+  <h2>How Much Memory It Needs</h2>
+  <p>
+    Pocketpair's <a href="https://docs.palworldgame.com/getting-started/requirements">server requirements</a> list 16 GB of RAM and suggest more than 32 GB for bigger setups. They also say 8 GB will boot, with a higher chance of crashing when memory runs out. If you run the 8 GB plan, treat it as a small friends server and restart it often.
+  </p>
+
+  <h2>Restart on a Schedule</h2>
+  <p>
+    Server owners and hosts widely report memory climbing the longer a Palworld server stays up. A restart resets it. On a Lumix server, open Schedules and build one that runs every 6 to 12 hours:
+  </p>
+  <ol>
+    <li>Send the command <code>Save</code>.</li>
+    <li>About 30 seconds later, send the power action Restart.</li>
+  </ol>
+  <p>Pick times when your players are usually asleep, and tell them the times.</p>
+
+  <h2>If It Still Crashes</h2>
+  <ul>
+    <li>Watch the memory graph in the panel. A crash at the top of the graph is a memory problem. A crash with room to spare is something else.</li>
+    <li>Take a backup before you change anything, so a bad edit or a damaged save costs you hours instead of the world.</li>
+    <li>Settings live in <code>Pal/Saved/Config/LinuxServer/PalWorldSettings.ini</code>. Stop the server before editing it. Editing DefaultPalWorldSettings.ini does nothing.</li>
+    <li>Turning invaders off (<code>bEnableInvaderEnemy=False</code>) is a common suggestion for slowing memory growth. It does not stop it.</li>
+    <li>Read the console from the last start. The lines right before the crash are the ones to send to support.</li>
+  </ul>
+</Guide>
