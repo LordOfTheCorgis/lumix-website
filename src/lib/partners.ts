@@ -2,8 +2,7 @@
 // here. order is evan's. cartoon's blurb is ours, he had nothing for them
 //
 // logos are trimmed, on transparent. the monogram `mark` is the fallback for
-// any studio that hasn't sent one. valerisn upfitting reuses the celestrative
-// logo file: same shop, it was renamed on another branch, name TBD with evan.
+// any studio that hasn't sent one.
 import type { ImageMetadata } from "astro";
 import type { z } from "astro/zod";
 import { partnersSchema, partnerSchema } from "./schemas.mjs";
