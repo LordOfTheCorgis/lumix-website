@@ -192,7 +192,6 @@ function datasets(): array {
                 'promo' => [S_obj(['code' => [$label, true], 'percent' => [['int', 1, 100], true], 'live' => [['bool'], true]]), true],
                 'trust' => [S_obj([
                     'score' => [['nullable', ['num', 0, 5]], true], 'reviews' => [['nullable', ['int', 0, PHP_INT_MAX]], true],
-                    'note' => [S_str(0, 200), false],
                     'updated' => [S_re('/^\d{4}-\d{2}-\d{2}$/', 'Use YYYY-MM-DD'), true], 'url' => [$url, true],
                 ]), true],
             ]),

@@ -44,15 +44,13 @@ const cheapest = Math.min(
           <Fragment>
             <a href={trust.url} rel="noopener" class="inline-flex items-center gap-2 hover:text-paper">
               <span class="text-paper" aria-hidden="true">★</span>
-              <span>
-                <span><span class="text-paper font-medium">{trust.score.toFixed(1)}</span> on Trustpilot</span>
-                {trust.note && <span class="block text-slate">{trust.note}</span>}
-              </span>
+              <!-- one line on purpose, a caption under it knocked the whole row off its baseline -->
+              <span><span class="text-paper font-medium">{trust.score.toFixed(1)}</span> on Trustpilot{trust.reviews !== null && ` (${trust.reviews} reviews)`}</span>
             </a>
-            <span class="text-slate" aria-hidden="true">·</span>
+            <span class="hidden text-slate sm:inline" aria-hidden="true">·</span>
           </Fragment>
         )}
-        <a href="/partners/" class="hover:text-paper">We run <span class="text-paper font-medium">Natural Light Enhanced</span></a>
+        <a href="/partners/" class="hover:text-paper">We run <span class="text-paper font-medium">Authentic Visuals</span></a>
       </div>
 
       <h1 class="display-xl font-hero tracking-[-0.02em] mt-6 max-w-5xl">Order your game server<span class="text-red">.</span></h1>

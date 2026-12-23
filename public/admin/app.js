@@ -235,7 +235,7 @@ const TABS = {
       { key: "promo.percent", label: "Percent off", kind: "num" },
       { key: "promo.live", label: "Promo is live", kind: "bool" },
       { key: "trust.score", label: "Trustpilot score", kind: "num", nullable: true, hint: "Blank hides the rating. Check it against the real page." },
-      { key: "trust.reviews", label: "Review count", kind: "num", nullable: true, hint: "Blank on purpose while the count is small." },
+      { key: "trust.reviews", label: "Review count", kind: "num", nullable: true, hint: "Shows in brackets after the rating. Blank hides it." },
       { key: "trust.url", label: "Trustpilot URL", wide: true },
       { key: "trust.updated", label: "Score last updated", kind: "readonly", hint: "Set for you when the score or count changes." },
     ],
