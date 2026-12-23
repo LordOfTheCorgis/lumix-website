@@ -19,10 +19,8 @@ const settings = settingsSchema.parse(settingsJson);
 export const promo = settings.promo;
 
 // trustpilot by hand, their widgets are paid tier. score null = no rating shown.
-// reviews is deliberately null: the count is tiny right now and a small number
-// above the fold reads as "nobody's bought this" louder than the rating reassures,
-// so we show the rating and not the count. put a number back when it's one worth
-// showing. bump `updated` when you change the score or this goes stale quietly.
+// reviews sits in brackets after the score, a 4.1 off a handful of reviews should
+// say so. null hides it. bump `updated` when you change the score or this goes stale quietly.
 export const trust = settings.trust;
 
 // not a game, no tile. ONE WHMCS product (pid 6, "Application Hosting"), the
