@@ -154,6 +154,15 @@ test("same name twice keeps one and says so", async () => {
   assert.match(r.left[0].why, /same name/);
 });
 
+test("metas never land in data/data, wherever the mod kept them", async () => {
+  const f = (path) => ({ path, size: 1, read: async () => new Blob([path]) });
+  const r = await convert(["data/handling.meta", "common/data/levels/gta5/vehicles.meta", "A/common/data/carcols.meta", "B/Data/carcols.meta"].map(f), "x");
+  assert.deepEqual(r.files.map((x) => x.path).filter((p) => p.endsWith(".meta")), [
+    "data/handling.meta", "data/levels/gta5/vehicles.meta", "data/A/carcols.meta", "data/B/carcols.meta",
+  ]);
+  assert.match(r.manifest, /'HANDLING_FILE' 'data\/handling\.meta'/);
+});
+
 test("nothing climbs out of the zip", async () => {
   const r = await convert([{ path: "../../x'y/handling.meta", size: 1, read: async () => new Blob(["h"]) }], "x");
   assert.ok(r.files.every((f) => !f.path.includes("..") && !f.path.includes("'")));

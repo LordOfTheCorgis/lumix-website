@@ -238,7 +238,10 @@ export async function convert(files: SourceFile[], fallbackName: string): Promis
     else {
       const type = listed ?? BY_NAME.find(([re]) => re.test(file.toLowerCase()))?.[1];
       if (!type) { skip("not something FiveM loads"); continue; }
-      await put(`data/${clean(f.path.replace(/^common\/data\//i, ""))}`, type);
+      // mods keep these in common/data, data, or a folder deep. drop those names
+      // or you get data/data, but keep the rest so two carcols.meta don't collide
+      const kept = f.path.split("/").filter((d) => !/^(common|data)$/i.test(d)).join("/");
+      await put(`data/${clean(kept)}`, type);
       if (type === "VEHICLE_METADATA_FILE") {
         for (const m of (await text(f)).matchAll(/<modelName>([^<]+)</g)) models.add(m[1].trim().toLowerCase());
       }
