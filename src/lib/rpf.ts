@@ -174,6 +174,19 @@ export function readGxt2(buf: ArrayBuffer): [number, string][] {
   });
 }
 
+// a pasted gta5-mods link. we only open their page, never fetch the file: their
+// robots.txt shuts bots out of every /download/ and the author loses the count
+export function modLink(text: string) {
+  const m = text.trim().match(/^(?:https?:\/\/)?(?:[a-z-]+\.)?gta5-mods\.com\/([a-z]+)\/([a-z0-9_-]+)(?:\/download\/(\d+))?\/?(?:[?#].*)?$/i);
+  if (!m || !/^(vehicles|paintjobs|weapons|scripts|player|maps|misc|tools)$/i.test(m[1])) return null;
+  const [, kind, slug, id] = m;
+  return {
+    url: `https://www.gta5-mods.com/${kind.toLowerCase()}/${slug}${id ? `/download/${id}` : ""}`,
+    name: slug,
+    singleplayerOnly: /^(scripts|tools)$/i.test(kind),
+  };
+}
+
 export async function convert(files: SourceFile[], fallbackName: string): Promise<Resource> {
   const text = async (f?: SourceFile) => (f && !f.locked ? (await f.read()).text() : "");
   const setup = await text(files.find((f) => base(f.path).toLowerCase() === "setup2.xml"));

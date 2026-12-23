@@ -27,7 +27,7 @@ const faq = [
   },
   {
     q: "Can I paste a GTA5-Mods link?",
-    a: "No, download it from the mod's page first. That way the author gets the download count, and you see their terms.",
+    a: "Yes. It opens the mod's page, you download it there, then drop the file here. The file comes from GTA5-Mods and not through us, so the author still gets the download and you see their terms.",
   },
   {
     q: "Why does it say the archive is encrypted?",
@@ -65,8 +65,8 @@ const faqSchema = {
       </p>
       <h1 class="display-xl mt-6 max-w-3xl">Singleplayer mod in, FiveM resource out<span class="text-red">.</span></h1>
       <p class="lead text-fog mt-6 max-w-xl">
-        Drop in a GTA5-Mods download or its dlc.rpf. You get a folder with the
-        fxmanifest.lua written, and a list of where every file went.
+        Paste a GTA5-Mods link or drop in the dlc.rpf. You get a folder with
+        the fxmanifest.lua written, and a list of where every file went.
       </p>
       <p class="small text-slate mt-4 max-w-xl">
         Runs in your browser, nothing is uploaded. Check the author allows
@@ -79,6 +79,15 @@ const faqSchema = {
     <div class="shell">
       <div data-grid-anchor class="grid items-start gap-[var(--grid-cell)] lg:grid-cols-halves">
         <div class="flex min-w-0 flex-col gap-[var(--grid-cell)]">
+          <form class="panel" data-link-form novalidate>
+            <label class="instrument text-fog block" for="mod-link">GTA5-Mods link</label>
+            <div class="mt-3 flex flex-wrap gap-3">
+              <input id="mod-link" type="url" data-link spellcheck="false" autocomplete="off" placeholder="https://www.gta5-mods.com/vehicles/..." aria-describedby="link-hint" class="name-input link-input" />
+              <button type="submit" class="link-go">Open its page</button>
+            </div>
+            <p class="small text-slate m-0 mt-3" id="link-hint" data-link-hint role="status">Download it there, then drop the file below. Already have the file? Skip this.</p>
+          </form>
+
           <label class="drop" data-drop>
             <input type="file" data-file accept=".rpf,.zip,.rar,.7z,.oiv" class="drop-input" />
             <span class="title block" data-drop-title>Drop the mod here</span>
@@ -195,6 +204,11 @@ const faqSchema = {
     padding: 0.625rem 0.75rem;
   }
 
+  .link-input { flex: 1 1 14rem; width: auto; min-width: 0; }
+  .link-input::placeholder { color: var(--color-slate); opacity: 1; }
+  .link-go { border: 1px solid var(--edge-strong); padding: 0.625rem 1rem; color: var(--color-paper); cursor: pointer; transition: border-color 150ms; }
+  .link-go:hover { border-color: var(--color-paper); }
+
   .facts { margin-bottom: 0; }
   .facts > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1.5rem; padding: 0.625rem 0; border-top: 1px solid var(--edge); font-size: 0.875rem; }
   .facts > div[hidden] { display: none; }
@@ -219,7 +233,7 @@ const faqSchema = {
 </style>
 
 <script>
-  import { LockedError, convert, findSources, readRpf, resourceName, zip, type Resource, type Source, type SourceFile } from "../../lib/rpf";
+  import { LockedError, convert, findSources, modLink, readRpf, resourceName, zip, type Resource, type Source, type SourceFile } from "../../lib/rpf";
 
   const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(`[data-${s}]`)!;
   const input = $<HTMLInputElement>("file");
@@ -229,6 +243,7 @@ const faqSchema = {
   const dl = $<HTMLButtonElement>("download");
 
   let current: Resource | null = null;
+  let linkName = ""; // names the next file dropped, "dlc.rpf" on its own says nothing
   let run = 0; // drop a second file mid-read and the first one has to shut up
 
   const say = (msg: string) => { status.textContent = msg; status.hidden = !msg; };
@@ -308,7 +323,8 @@ const faqSchema = {
     show(null);
     $("sources").hidden = true;
     $("drop-title").textContent = file.name;
-    const stem = file.name.replace(/\.[^.]+$/, "");
+    const stem = linkName || file.name.replace(/\.[^.]+$/, "");
+    linkName = "";
     await attempt(id, async () => {
       if (/\.rpf$/i.test(file.name)) {
         return pick(id, { label: file.name, name: stem, load: () => readRpf(file) });
@@ -349,6 +365,25 @@ const faqSchema = {
       if (ready.length && id === run && current) say(`The author also ships a FiveM version in ${ready[0]}. Try theirs first.`);
     });
   }
+
+  $("link-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const hint = $("link-hint");
+    const link = modLink($<HTMLInputElement>("link").value);
+    linkName = "";
+    if (!link) {
+      hint.textContent = "That's not a mod page. It should look like gta5-mods.com/vehicles/name-of-the-mod.";
+      return;
+    }
+    if (link.singleplayerOnly) {
+      hint.textContent = "That's a script or a tool. Those only run in singleplayer, so there's nothing to convert.";
+      return;
+    }
+    linkName = link.name;
+    window.open(link.url, "_blank", "noopener");
+    hint.textContent = "Opened in a new tab. Hit Download there, then drop the file below.";
+    $("drop-title").textContent = "Now drop the file you downloaded";
+  });
 
   input.addEventListener("change", () => {
     const f = input.files?.[0];

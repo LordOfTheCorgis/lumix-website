@@ -8,7 +8,7 @@ import ts from "typescript";
 
 const src = readFileSync(new URL("../src/lib/rpf.ts", import.meta.url), "utf8");
 const js = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
-const { readRpf, convert, zip, findSources, LockedError } = await import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
+const { readRpf, convert, zip, findSources, modLink, LockedError } = await import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
 
 const SYS = 0xa0fe0805, GFX = 0x20000000; // flags off a real yft, version 0xa2
 const res = (body, big = false) => ({ res: true, body: Buffer.from(body), big });
@@ -164,6 +164,18 @@ test("a download with a fivem version in it only offers the rest", () => {
   const s = findSources([f("Mod/FiveM/car/fxmanifest.lua"), f("Mod/FiveM/car/stream/car.yft"), f("Mod/SP/dlc.rpf"), f("Mod/readme.txt")], "Mod");
   assert.deepEqual(s.sources.map((x) => x.label), ["Mod/SP/dlc.rpf"]);
   assert.deepEqual(s.ready, ["Mod/FiveM/car/"]);
+});
+
+test("mod links: only gta5-mods mod pages, rebuilt clean", () => {
+  const url = "https://www.gta5-mods.com/vehicles/some-car-add-on";
+  for (const s of [url, " gta5-mods.com/vehicles/some-car-add-on/ ", "https://de.gta5-mods.com/vehicles/some-car-add-on?x=1#c"]) {
+    assert.deepEqual(modLink(s), { url, name: "some-car-add-on", singleplayerOnly: false });
+  }
+  assert.equal(modLink(`${url}/download/205637`).url, `${url}/download/205637`);
+  assert.equal(modLink("https://www.gta5-mods.com/scripts/menyoo").singleplayerOnly, true);
+  for (const s of ["", "javascript:alert(1)", "https://evil.com/gta5-mods.com/vehicles/x", "https://gta5-mods.com.evil.com/vehicles/x", "https://notgta5-mods.com/vehicles/x", "https://www.gta5-mods.com/users/x", "https://www.gta5-mods.com/vehicles"]) {
+    assert.equal(modLink(s), null, s);
+  }
 });
 
 test("zip headers line up", async () => {
