@@ -1,0 +1,379 @@
+---
+// dlc.rpf -> fivem resource. drop on the left, every file's trip on the right.
+// the trip list is the point: other converters hand you a zip and shrug.
+//
+// red: download button + headline stop, nothing else. ember marks files left
+// behind, same as the stops on the cfg page.
+import Layout from "../../layouts/Layout.astro";
+import { links } from "../../config";
+
+// what the right side says before anyone drops anything
+const examples = [
+  ["x64/vehicles.rpf/car.yft", "stream/car.yft"],
+  ["common/data/handling.meta", "data/handling.meta"],
+  ["x64/audio/sfx/dlc_car.rpf/car.awc", "audio/dlc_car/car.awc"],
+  ["americandlc.rpf/global.gxt2", "names.lua"],
+  ["content.xml", "fxmanifest.lua"],
+];
+
+const faq = [
+  {
+    q: "Where does the folder go?",
+    a: "Unzip it into resources, then add the ensure line to server.cfg. Do a full server restart after adding a vehicle. Restarting only the resource can crash players who are already on.",
+  },
+  {
+    q: "Is my file uploaded anywhere?",
+    a: "No. The page reads the archive on your own computer and builds the zip there. Lumix never sees the file.",
+  },
+  {
+    q: "Can I paste a GTA5-Mods link?",
+    a: "No, download it from the mod's page first. That way the author gets the download count, and you see their terms.",
+  },
+  {
+    q: "Why does it say the archive is encrypted?",
+    a: "The author locked it, or it's one of the game's own files. This tool doesn't break locks. Ask the author for a FiveM version.",
+  },
+  {
+    q: "Do script mods work?",
+    a: "No. ScriptHook mods (.asi, .dll, .cs) only run in singleplayer. Vehicles, weapons, peds, clothing, maps and their sounds are what carries over.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+---
+
+<Layout
+  title="Free dlc.rpf to FiveM Converter"
+  breadcrumbs={[{ name: "Tools", path: "/tools/" }, { name: "dlc.rpf to FiveM Converter", path: "/tools/dlc-rpf-to-fivem/" }]}
+  description="Turn a GTA5-Mods download or dlc.rpf into a FiveM resource with a working fxmanifest.lua. Cars, weapons, peds and maps. Free, runs in your browser."
+  stickyCta={false}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <section class="section border-b border-[var(--edge)]">
+    <div class="shell">
+      <p class="instrument text-fog">
+        <a href="/tools/" class="hover:text-paper">Tools</a> · FiveM
+      </p>
+      <h1 class="display-xl mt-6 max-w-3xl">Singleplayer mod in, FiveM resource out<span class="text-red">.</span></h1>
+      <p class="lead text-fog mt-6 max-w-xl">
+        Drop in a GTA5-Mods download or its dlc.rpf. You get a folder with the
+        fxmanifest.lua written, and a list of where every file went.
+      </p>
+      <p class="small text-slate mt-4 max-w-xl">
+        Runs in your browser, nothing is uploaded. Check the author allows
+        FiveM use before you put their work on a server.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div data-grid-anchor class="grid items-start gap-[var(--grid-cell)] lg:grid-cols-halves">
+        <div class="flex min-w-0 flex-col gap-[var(--grid-cell)]">
+          <label class="drop" data-drop>
+            <input type="file" data-file accept=".rpf,.zip,.rar,.7z,.oiv" class="drop-input" />
+            <span class="title block" data-drop-title>Drop the mod here</span>
+            <span class="small text-fog mt-3 block">.zip, .rar, .7z, .oiv or dlc.rpf. Click to pick a file.</span>
+          </label>
+
+          <p class="small text-fog m-0" data-status role="status" hidden></p>
+
+          <fieldset class="panel" data-sources hidden>
+            <legend class="instrument text-fog">Which one do you want?</legend>
+            <div class="flex flex-col gap-3 pt-4" data-source-list></div>
+          </fieldset>
+
+          <div class="panel" data-result hidden>
+            <label class="block">
+              <span class="instrument text-fog block">Resource name</span>
+              <input type="text" data-name maxlength="60" spellcheck="false" autocomplete="off" class="name-input mt-3" />
+            </label>
+            <dl class="facts mt-6">
+              <div><dt>In server.cfg</dt><dd class="mono" data-ensure></dd></div>
+              <div data-models-row><dt>Spawn name</dt><dd class="mono" data-models></dd></div>
+              <div><dt>Size</dt><dd data-size></dd></div>
+            </dl>
+            <button type="button" data-download class="chamfer mt-6 inline-flex cursor-pointer items-center gap-2 bg-red px-7 py-4 font-medium text-ink transition-colors duration-150 hover:bg-red-tint disabled:opacity-60">
+              Download zip
+            </button>
+          </div>
+        </div>
+
+        <div class="flex min-w-0 flex-col gap-[var(--grid-cell)]">
+          <section class="panel" aria-labelledby="moves-title">
+            <h2 class="title" id="moves-title" data-moves-title>What goes where</h2>
+            <ul class="moves mt-6" data-moves tabindex="0" aria-labelledby="moves-title">
+              {examples.map(([from, to]) => (
+                <li><span class="from">{from}</span><span class="to">{to}</span></li>
+              ))}
+            </ul>
+          </section>
+
+          <section class="panel" data-left-panel aria-labelledby="left-title" hidden>
+            <h2 class="title" id="left-title">Left behind</h2>
+            <ul class="moves mt-6" data-left tabindex="0" aria-labelledby="left-title"></ul>
+          </section>
+
+          <section class="panel" data-manifest-panel aria-labelledby="manifest-title" hidden>
+            <h2 class="title" id="manifest-title">fxmanifest.lua</h2>
+            <pre class="manifest mt-6" data-manifest tabindex="0" aria-labelledby="manifest-title"></pre>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band border-t border-[var(--edge)]">
+    <div class="shell grid items-start gap-[var(--grid-cell)] lg:grid-cols-halves">
+      <div>
+        <h2 class="title">Before you ask</h2>
+        <p class="lead text-fog mt-6 max-w-lg">
+          Need somewhere to run it? Every FiveM plan comes with txAdmin and a file manager.
+        </p>
+        <a
+          href="/games/fivem/"
+          class="chamfer mt-8 inline-flex items-center gap-2 border border-[var(--edge-strong)] px-7 py-4 font-medium text-paper transition-colors duration-150 hover:border-red hover:text-red"
+        >
+          FiveM hosting
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+      <dl data-grid-anchor class="m-0">
+        {faq.map((f) => (
+          <div class="border-t border-[var(--edge)] py-5 first:border-t-0 first:pt-0">
+            <dt class="text-paper">{f.q}</dt>
+            <dd class="small text-fog m-0 mt-2">{f.a}</dd>
+          </div>
+        ))}
+        <div class="border-t border-[var(--edge)] py-5">
+          <dt class="text-paper">A mod came out broken?</dt>
+          <dd class="small text-fog m-0 mt-2">
+            <a href={links.discord} rel="noopener" class="text-paper underline underline-offset-4 hover:text-red">Send us its GTA5-Mods link in Discord</a> and we'll look at what it does differently.
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .panel { border: 1px solid var(--edge); padding: 1.5rem; margin: 0; min-width: 0; }
+  fieldset.panel > legend { float: left; width: 100%; }
+  fieldset.panel > legend + * { clear: both; }
+
+  .drop {
+    position: relative;
+    display: grid;
+    place-content: center;
+    min-height: calc(6 * var(--grid-cell));
+    padding: 1.5rem;
+    text-align: center;
+    border: 1px dashed var(--edge-strong);
+    background: var(--color-ink-soft);
+    cursor: pointer;
+    transition: border-color 150ms;
+  }
+  .drop:hover, .drop.is-over { border-color: var(--color-paper); }
+  .drop:focus-within { outline: 2px solid var(--color-red); outline-offset: 2px; }
+  /* stretched over the box so the browser's own file drop just works */
+  .drop-input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+
+  .name-input {
+    width: 100%;
+    background: var(--color-ink-soft);
+    border: 1px solid var(--edge-strong);
+    color: var(--color-paper);
+    padding: 0.625rem 0.75rem;
+  }
+
+  .facts { margin-bottom: 0; }
+  .facts > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1.5rem; padding: 0.625rem 0; border-top: 1px solid var(--edge); font-size: 0.875rem; }
+  .facts > div[hidden] { display: none; }
+  .facts dt { color: var(--color-slate); }
+  .facts dd { margin: 0; color: var(--color-paper); overflow-wrap: anywhere; }
+
+  .mono, .moves, .manifest { font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; font-size: 0.8125rem; line-height: 1.6; }
+
+  .moves { list-style: none; margin-bottom: 0; padding: 0; max-height: 60vh; overflow-y: auto; }
+  .moves :global(li) { padding: 0.625rem 0; border-top: 1px solid var(--edge); overflow-wrap: anywhere; }
+  .moves :global(li:first-child) { border-top: 0; padding-top: 0; }
+  .moves :global(span) { display: block; }
+  .moves :global(.from) { color: var(--color-slate); }
+  .moves :global(.to) { color: var(--color-paper); }
+  .moves :global(.to)::before { content: "\2192\00a0"; color: var(--color-slate); }
+  .moves :global(.why) { color: var(--color-ember); font-family: var(--font-sans); }
+
+  .manifest { margin-bottom: 0; padding: 1rem; background: var(--color-ink-soft); color: var(--color-fog); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 60vh; overflow-y: auto; }
+
+  .panel :global(.opt) { display: flex; gap: 0.75rem; align-items: baseline; cursor: pointer; }
+  .panel :global(.opt input) { accent-color: var(--color-paper); }
+</style>
+
+<script>
+  import { LockedError, convert, findSources, readRpf, resourceName, zip, type Resource, type Source, type SourceFile } from "../../lib/rpf";
+
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(`[data-${s}]`)!;
+  const input = $<HTMLInputElement>("file");
+  const drop = $("drop");
+  const status = $("status");
+  const nameEl = $<HTMLInputElement>("name");
+  const dl = $<HTMLButtonElement>("download");
+
+  let current: Resource | null = null;
+  let run = 0; // drop a second file mid-read and the first one has to shut up
+
+  const say = (msg: string) => { status.textContent = msg; status.hidden = !msg; };
+  const mb = (n: number) => (n < 1 << 20 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / (1 << 20)).toFixed(1)} MB`);
+  const cleanName = () => resourceName(nameEl.value);
+
+  function row(...cells: [string, string][]) {
+    const li = document.createElement("li");
+    for (const [cls, text] of cells) {
+      const s = document.createElement("span");
+      s.className = cls;
+      s.textContent = text;
+      li.append(s);
+    }
+    return li;
+  }
+
+  // zip, rar, 7z. a megabyte of wasm, so only fetched when somebody needs it
+  async function unpack(file: File): Promise<SourceFile[]> {
+    const [{ Archive }, { default: ArchiveWorker }] = await Promise.all([
+      import("libarchive.js"),
+      import("libarchive.js/dist/worker-bundle.js?worker"),
+    ]);
+    Archive.init({ getWorker: () => new ArchiveWorker() });
+    const archive = await Archive.open(file);
+    try {
+      if (await archive.hasEncryptedData()) throw new LockedError("password");
+      await archive.extractFiles();
+      const all: { file: File; path: string }[] = await archive.getFilesArray();
+      return all.map(({ file: f, path }) => ({ path: path + f.name, size: f.size, read: async () => f }));
+    } finally {
+      await archive.close();
+    }
+  }
+
+  function show(r: Resource | null) {
+    current = r;
+    for (const s of ["result", "manifest-panel"]) $(s).hidden = !r;
+    $("left-panel").hidden = !r?.left.length;
+    if (!r) return;
+    nameEl.value = r.name;
+    $("ensure").textContent = `ensure ${r.name}`;
+    $("models-row").hidden = !r.models.length;
+    $("models").textContent = r.models.join(", ");
+    $("size").textContent = `${mb(r.files.reduce((n, f) => n + f.blob.size, 0))}, ${r.files.length} files`;
+    $("moves-title").textContent = "Where every file went";
+    $("moves").replaceChildren(...r.moves.map((m) => row(["from", m.from], ["to", m.size ? `${m.to} (${mb(m.size)})` : m.to])));
+    $("left").replaceChildren(...r.left.map((l) => row(["from", l.path], ["why", l.why])));
+    $("manifest").textContent = r.manifest;
+  }
+
+  async function attempt(id: number, work: () => Promise<void>) {
+    try {
+      await work();
+    } catch (e) {
+      if (id !== run) return;
+      console.error(e);
+      show(null);
+      say(e instanceof LockedError
+        ? "This archive is encrypted, so its files can't be read. Ask the author for an open or FiveM version."
+        : e instanceof RangeError || !(e instanceof Error) || !e.message
+          ? "Couldn't read that file, it looks damaged. Download it again and retry."
+          : e.message);
+    }
+  }
+
+  const pick = (id: number, s: Source) => attempt(id, async () => {
+    say("Converting...");
+    const r = await convert(await s.load(), s.name);
+    if (id !== run) return;
+    show(r);
+    say("");
+  });
+
+  async function take(file: File) {
+    const id = ++run;
+    show(null);
+    $("sources").hidden = true;
+    $("drop-title").textContent = file.name;
+    const stem = file.name.replace(/\.[^.]+$/, "");
+    await attempt(id, async () => {
+      if (/\.rpf$/i.test(file.name)) {
+        return pick(id, { label: file.name, name: stem, load: () => readRpf(file) });
+      }
+      if (!/\.(zip|rar|7z|oiv)$/i.test(file.name)) throw new Error("That's not a mod archive. Drop a .zip, .rar, .7z, .oiv or .rpf.");
+      say("Unpacking. A big one takes a minute.");
+      let files: SourceFile[];
+      try {
+        files = await unpack(file);
+      } catch (e) {
+        if (e instanceof LockedError) throw e;
+        console.error(e);
+        throw new Error("Couldn't unpack that archive. Unpack it on your computer and drop the dlc.rpf from inside it.");
+      }
+      if (id !== run) return;
+      const { sources, ready, innerArchives } = findSources(files, stem);
+      if (!sources.length) {
+        throw new Error(
+          ready.length ? `This download already has a FiveM version in ${ready[0] || "it"}. Use that folder as it is.`
+          : innerArchives.length ? `The mod is in another archive inside this one. Unpack it and drop ${innerArchives[0].split("/").pop()} here.`
+          : "No dlc.rpf or model files in there. Script mods (.asi, .dll) only work in singleplayer.");
+      }
+      if (sources.length > 1) {
+        $("source-list").replaceChildren(...sources.map((s, i) => {
+          const label = document.createElement("label");
+          label.className = "opt small";
+          const radio = Object.assign(document.createElement("input"), { type: "radio", name: "source", checked: i === 0 });
+          radio.addEventListener("change", () => { const next = ++run; show(null); void pick(next, s); });
+          const text = document.createElement("span");
+          text.textContent = s.label;
+          text.style.overflowWrap = "anywhere";
+          label.append(radio, text);
+          return label;
+        }));
+        $("sources").hidden = false;
+      }
+      await pick(id, sources[0]);
+      if (ready.length && id === run && current) say(`The author also ships a FiveM version in ${ready[0]}. Try theirs first.`);
+    });
+  }
+
+  input.addEventListener("change", () => {
+    const f = input.files?.[0];
+    if (f) void take(f);
+    input.value = ""; // or picking the same file twice does nothing
+  });
+  for (const ev of ["dragenter", "dragover"]) drop.addEventListener(ev, () => drop.classList.add("is-over"));
+  for (const ev of ["dragleave", "drop"]) drop.addEventListener(ev, () => drop.classList.remove("is-over"));
+
+  nameEl.addEventListener("input", () => { $("ensure").textContent = `ensure ${cleanName()}`; });
+  nameEl.addEventListener("change", () => { nameEl.value = cleanName(); });
+
+  dl.addEventListener("click", async () => {
+    if (!current) return;
+    const name = cleanName();
+    dl.disabled = true;
+    try {
+      const blob = await zip(current.files.map((f) => ({ path: `${name}/${f.path}`, blob: f.blob })));
+      const url = URL.createObjectURL(blob);
+      Object.assign(document.createElement("a"), { href: url, download: `${name}.zip` }).click();
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch (e) {
+      say(e instanceof Error ? e.message : "Couldn't build the zip.");
+    } finally {
+      dl.disabled = false;
+    }
+  });
+</script>
