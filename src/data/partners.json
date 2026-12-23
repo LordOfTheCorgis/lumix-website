@@ -64,19 +64,6 @@
     "logo": "kez-modifications.webp"
   },
   {
-    "name": "Valerisn Upfitting",
-    "mark": "VU",
-    "founder": "Valerisn",
-    "description": "Focused on creating clean, high quality Non-ELS vehicles for FiveM with realistic designs, optimized builds, and attention to detail, Valerisn's mission is to provide communities with reliable, immersive vehicle assets that enhance gameplay and fit seamlessly into any server.",
-    "services": [
-      "Non-ELS FiveM vehicles",
-      "Optimized vehicles",
-      "Custom commission work"
-    ],
-    "discord": "https://discord.gg/esfvwXEzG7",
-    "logo": "celestrative-modifications.webp"
-  },
-  {
     "name": "Centrix Development Hub",
     "mark": "CDH",
     "founder": "Mike",
@@ -102,5 +89,21 @@
     ],
     "discord": "https://discord.gg/paNScBDTpv",
     "logo": "authentic-visuals.webp"
+  },
+  {
+    "name": "Curfew Designs",
+    "mark": "CD",
+    "founder": "Curfew",
+    "description": "Curfew Designs gives your department a consistent look across uniforms and vehicles. They design patrol uniforms, division patches and custom liveries tailored to your community's branding, from individual commissions to full department packages.",
+    "services": [
+      "Custom EUP",
+      "Vehicle liveries",
+      "Patrol uniforms",
+      "Division patches",
+      "Full department packages"
+    ],
+    "note": "Their work is in the Discord, and that's where you request a quote.",
+    "discord": "https://discord.gg/mhExxQsAR",
+    "logo": "curfew-designs.webp"
   }
 ]
