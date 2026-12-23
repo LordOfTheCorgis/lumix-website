@@ -21,7 +21,7 @@ npm run preview
 
 Copy `.env.example` → `.env`: `PUBLIC_POSTHOG_KEY` / `PUBLIC_POSTHOG_HOST` (blank in dev is fine — analytics + cookie banner render nothing). Never commit values.
 
-`npm test` runs the cfg generator tests, `npm run check` type-checks. Pull requests run both plus a build (`.github/workflows/ci.yml`).
+`npm test` runs the cfg generator, dlc.rpf converter and admin tests, `npm run check` type-checks. Pull requests run both plus a build (`.github/workflows/ci.yml`).
 
 ## Where things live
 
@@ -32,6 +32,7 @@ Copy `.env.example` → `.env`: `PUBLIC_POSTHOG_KEY` / `PUBLIC_POSTHOG_HOST` (bl
 - `src/data/*.json` (`locations`, `partners`, `staff`, `settings`) — the data the **admin** (PHP, `public/admin/`, see `admin/README.md`; live at lumixsolutions.org/admin) edits; `lib/locations.ts`, `partners.ts`, `staff.ts` and `config.ts` parse it with `lib/schemas.mjs` (a bad row fails the build). Hand-editing the JSON is fine, the admin just commits to it. The admin also edits the games, `src/content/legal/*.md`, and uploads images into `src/assets/{partners,staff,games,logos}`; its validation rules (`public/admin/datasets.php`) are a copy of `lib/schemas.mjs` and `content.config.ts`, keep them in step. Partner logos and staff photos are filenames in `src/assets/*`.
 - `src/lib/locations.ts` — globe + `/regions` + ping. `soldOut` flag per region, in `src/data/locations.json`. All three regions are open as of 2026-12-20 (no `soldOut` flags in `locations.json`). WHMCS hides the same options (`hidden` flag), so flip both when a region opens or closes. Don't re-add Salt Lake City. Keep VM `ip` fields blank (public repo, browser ping leaks IPs).
 - `src/lib/ping.ts` — one timed browser fetch; a refused connection still times right. `/status` and `PingTest` share it.
+- `src/lib/rpf.ts` — reads a GTA V `dlc.rpf` and writes a FiveM resource, all in the browser (`/tools/dlc-rpf-to-fivem`). No imports, the test transpiles it by hand. No Rockstar keys in here, encrypted archives are refused on purpose.
 - `src/assets/` — images imported through `astro:assets` (webp/srcset), not `public/`.
 - `src/styles/global.css` — `@theme` tokens only (`ink`, `red`, `paper`, `go`, `--chamfer`, `--shear`, `--grid-cell`). No `tailwind.config.js`.
 - `.mcp.json` — lumix-docs MCP at `docs.lumixsolutions.org/mcp`.
