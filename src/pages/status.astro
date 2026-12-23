@@ -227,7 +227,7 @@ const regions = HOSTING.filter((r) => r.pingUrl).map((r) => ({
   const DAYS = 90;
 
   type Bucket = [number, number];
-  type History = { targets?: Record<string, { days: Record<string, Bucket> }> };
+  type History = { updated?: string | null; targets?: Record<string, { days: Record<string, Bucket> }> };
 
   const stamp = document.querySelector<HTMLElement>("[data-history-stamp]");
   const rows = [...document.querySelectorAll<HTMLElement>("[data-history-id]")];
