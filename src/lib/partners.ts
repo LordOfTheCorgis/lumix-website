@@ -1,5 +1,6 @@
 // partner roster as evan gave it. copy is theirs, tighten it with them not
-// here. order is evan's. cartoon's blurb is ours, he had nothing for them
+// here. order is discord members, biggest first, counted by hand
+// 2026-12-22. new partner means checking where they land. cartoon's blurb is ours, he had nothing for them
 //
 // logos are trimmed, on transparent. the monogram `mark` is the fallback for
 // any studio that hasn't sent one.

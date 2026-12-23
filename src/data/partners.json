@@ -1,5 +1,18 @@
 [
   {
+    "name": "Marco's Presets",
+    "mark": "MP",
+    "founder": "Marco",
+    "description": "Marco's Presets offers high-quality ENB and Reshade products for FiveM, enhancing visual fidelity and performance while preserving the freedom of custom media configurations. With a focus on reliability and customer satisfaction, they provide tailored solutions to elevate your server's aesthetics.",
+    "services": [
+      "High quality ENB graphics",
+      "High quality Reshade products"
+    ],
+    "url": "https://www.patreon.com/cw/marcopresets/shop",
+    "discord": "https://discord.gg/marco",
+    "logo": "marcos-presets.webp"
+  },
+  {
     "name": "Elevio Modifications",
     "mark": "EV",
     "founder": "Elevio",
@@ -19,19 +32,6 @@
     "logo": "elevio-modifications.webp"
   },
   {
-    "name": "Marco's Presets",
-    "mark": "MP",
-    "founder": "Marco",
-    "description": "Marco's Presets offers high-quality ENB and Reshade products for FiveM, enhancing visual fidelity and performance while preserving the freedom of custom media configurations. With a focus on reliability and customer satisfaction, they provide tailored solutions to elevate your server's aesthetics.",
-    "services": [
-      "High quality ENB graphics",
-      "High quality Reshade products"
-    ],
-    "url": "https://www.patreon.com/cw/marcopresets/shop",
-    "discord": "https://discord.gg/marco",
-    "logo": "marcos-presets.webp"
-  },
-  {
     "name": "Cartoon",
     "mark": "CT",
     "founder": "Cartoon",
@@ -45,6 +45,22 @@
     "note": "Animations are the thing; go watch them in the Discord.",
     "discord": "https://discord.gg/EnVMwY7HeH",
     "logo": "cartoon.webp"
+  },
+  {
+    "name": "Curfew Designs",
+    "mark": "CD",
+    "founder": "Curfew",
+    "description": "Curfew Designs gives your department a consistent look across uniforms and vehicles. They design patrol uniforms, division patches and custom liveries tailored to your community's branding, from individual commissions to full department packages.",
+    "services": [
+      "Custom EUP",
+      "Vehicle liveries",
+      "Patrol uniforms",
+      "Division patches",
+      "Full department packages"
+    ],
+    "note": "Their work is in the Discord, and that's where you request a quote.",
+    "discord": "https://discord.gg/mhExxQsAR",
+    "logo": "curfew-designs.webp"
   },
   {
     "name": "Kez Modifications",
@@ -89,21 +105,5 @@
     ],
     "discord": "https://discord.gg/paNScBDTpv",
     "logo": "authentic-visuals.webp"
-  },
-  {
-    "name": "Curfew Designs",
-    "mark": "CD",
-    "founder": "Curfew",
-    "description": "Curfew Designs gives your department a consistent look across uniforms and vehicles. They design patrol uniforms, division patches and custom liveries tailored to your community's branding, from individual commissions to full department packages.",
-    "services": [
-      "Custom EUP",
-      "Vehicle liveries",
-      "Patrol uniforms",
-      "Division patches",
-      "Full department packages"
-    ],
-    "note": "Their work is in the Discord, and that's where you request a quote.",
-    "discord": "https://discord.gg/mhExxQsAR",
-    "logo": "curfew-designs.webp"
   }
 ]
