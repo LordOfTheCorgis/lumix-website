@@ -1,18 +1,5 @@
 [
   {
-    "name": "Marco's Presets",
-    "mark": "MP",
-    "founder": "Marco",
-    "description": "Marco's Presets offers high-quality ENB and Reshade products for FiveM, enhancing visual fidelity and performance while preserving the freedom of custom media configurations. With a focus on reliability and customer satisfaction, they provide tailored solutions to elevate your server's aesthetics.",
-    "services": [
-      "High quality ENB graphics",
-      "High quality Reshade products"
-    ],
-    "url": "https://www.patreon.com/cw/marcopresets/shop",
-    "discord": "https://discord.gg/marco",
-    "logo": "marcos-presets.webp"
-  },
-  {
     "name": "Elevio Modifications",
     "mark": "EV",
     "founder": "Elevio",
@@ -45,6 +32,21 @@
     "note": "Animations are the thing; go watch them in the Discord.",
     "discord": "https://discord.gg/EnVMwY7HeH",
     "logo": "cartoon.webp"
+  },
+  {
+    "name": "Riven Systems",
+    "mark": "RS",
+    "founder": "Riven",
+    "description": "Riven Systems develops polished, immersive resources for FiveM, designed to improve realism, gameplay and the overall feel of your server. Every product is built around quality, customization, performance and immersion.",
+    "services": [
+      "Advanced vehicle systems",
+      "Realistic damage & medical systems",
+      "Modern HUDs and interfaces",
+      "Tactical gameplay systems",
+      "Immersive police & scene tools",
+      "Performance-focused FiveM resources"
+    ],
+    "discord": "https://discord.gg/rivensystems"
   },
   {
     "name": "Curfew Designs",
