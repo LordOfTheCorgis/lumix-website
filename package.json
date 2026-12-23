@@ -20,6 +20,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "astro": "7.4.1",
     "cobe": "^2.0.1",
+    "libarchive.js": "^2.0.2",
     "tailwindcss": "^4.3.5"
   },
   "allowScripts": {
