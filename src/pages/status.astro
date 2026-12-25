@@ -10,6 +10,7 @@ import { HOSTING } from "../lib/locations";
 import { links } from "../config";
 
 const regions = HOSTING.filter((r) => r.pingUrl).map((r) => ({
+  id: r.slug,
   name: r.city,
   detail: r.region,
   url: r.pingUrl!,
@@ -100,6 +101,31 @@ const regions = HOSTING.filter((r) => r.pingUrl).map((r) => ({
       </div>
     </section>
 
+  <section class="section border-t border-[var(--edge)]">
+    <div class="shell">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 class="title">Last 90 days</h2>
+        <p class="small text-slate" data-history-stamp>Loading history</p>
+      </div>
+      <ul class="m-0 mt-8 list-none p-0" data-history>
+        {regions.map((r) => (
+          <li class="history-row" data-history-id={r.id}>
+            <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <p class="font-display text-xl font-semibold tracking-tight">{r.name}</p>
+              <p class="small text-fog tabular" data-history-summary>No checks yet</p>
+            </div>
+            <div class="history-strip mt-4" aria-hidden="true"></div>
+          </li>
+        ))}
+      </ul>
+      <p class="small text-slate mt-8 max-w-2xl">
+        Checked a few times a day from GitHub's network, not from your browser.
+        Each cell is one day: green when every check passed, grey when some
+        failed, red when most did. Empty cells mean no checks ran that day.
+      </p>
+    </div>
+  </section>
+
   <section class="section band border-t border-[var(--edge)]">
     <div class="shell grid gap-12 lg:grid-cols-2 lg:gap-16">
       <div>
@@ -172,7 +198,106 @@ const regions = HOSTING.filter((r) => r.pingUrl).map((r) => ({
     padding-left: var(--grid-cell);
   }
   .status-vm .tick { width: 0.4rem; height: 0.65rem; }
+
+  /* ninety cells, one per day, oldest on the left. an empty cell is "no
+     checks that day", which is not the same thing as up */
+  .history-strip {
+    display: grid;
+    grid-template-columns: repeat(90, minmax(0, 1fr));
+    gap: 2px;
+    height: 1.75rem;
+  }
+  .history-strip > span {
+    background: var(--edge);
+    transform: skewX(var(--shear));
+  }
+  .history-strip > .is-go { background: var(--color-go); }
+  .history-strip > .is-mid { background: var(--color-slate); }
+  .history-strip > .is-red { background: var(--color-red); }
+  @media (prefers-reduced-motion: reduce) {
+    .history-strip > span { transition: none; }
+  }
 </style>
+
+<script>
+  // a day with checks counts toward the percent. under 50% is red, under
+  // 99% is grey, 99% and up is green. the cutoffs are a judgement call, not
+  // a number anyone promised.
+  const RAW = "https://raw.githubusercontent.com/LordOfTheCorgis/lumix-website/status-data/status.json";
+  const DAYS = 90;
+
+  type Bucket = [number, number];
+  type History = { updated?: string | null; targets?: Record<string, { days: Record<string, Bucket> }> };
+
+  const stamp = document.querySelector<HTMLElement>("[data-history-stamp]");
+  const rows = [...document.querySelectorAll<HTMLElement>("[data-history-id]")];
+
+  const dayKey = (d: Date) => d.toISOString().slice(0, 10);
+  const today = new Date();
+  const keys = Array.from({ length: DAYS }, (_, i) => {
+    const d = new Date(today);
+    d.setUTCDate(today.getUTCDate() - (DAYS - 1 - i));
+    return dayKey(d);
+  });
+
+  function paint(row: HTMLElement, days: Record<string, Bucket>) {
+    const strip = row.querySelector<HTMLElement>(".history-strip")!;
+    const summary = row.querySelector<HTMLElement>("[data-history-summary]")!;
+    strip.replaceChildren(
+      ...keys.map((k) => {
+        const cell = document.createElement("span");
+        const b = days[k];
+        if (b && b[1] > 0) {
+          const ratio = b[0] / b[1];
+          cell.className = ratio >= 0.99 ? "is-go" : ratio >= 0.5 ? "is-mid" : "is-red";
+        }
+        return cell;
+      }),
+    );
+
+    // percent only over days we actually checked, so a fresh region doesn't
+    // look like it has a month of data behind it
+    const recent = keys.slice(-30).map((k) => days[k]).filter((b): b is Bucket => !!b && b[1] > 0);
+    const up = recent.reduce((s, b) => s + b[0], 0);
+    const total = recent.reduce((s, b) => s + b[1], 0);
+    const firstDay = keys.find((k) => days[k]);
+    if (!total) {
+      summary.textContent = "No checks yet";
+      return;
+    }
+    const pct = ((up / total) * 100).toFixed(1);
+    const since = firstDay ? new Date(firstDay + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) : "";
+    summary.textContent = `${pct}% up, last 30 days · since ${since}`;
+  }
+
+  // github runs the job every 3 to 10 hours whatever the cron says. past this,
+  // the job has stopped and the strips would be lying about the present
+  const STALE_MS = 24 * 60 * 60 * 1000;
+
+  async function load() {
+    try {
+      const res = await fetch(RAW, { cache: "no-store" });
+      if (!res.ok) throw new Error(String(res.status));
+      const data = (await res.json()) as History;
+      const when = data.updated ? new Date(data.updated) : null;
+      const fresh = !!when && Date.now() - when.getTime() < STALE_MS;
+      if (!fresh) {
+        rows.forEach((row) => paint(row, {}));
+        if (stamp) stamp.textContent = when ? "Checks paused, last one was not recent" : "No checks yet";
+        return;
+      }
+      rows.forEach((row) => paint(row, data.targets?.[row.dataset.historyId!]?.days ?? {}));
+      if (stamp) {
+        stamp.textContent = `Updated ${when!.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "UTC", timeZoneName: "short" })}`;
+      }
+    } catch {
+      rows.forEach((row) => paint(row, {}));
+      if (stamp) stamp.textContent = "History unavailable right now";
+    }
+  }
+
+  load();
+</script>
 
 <script>
   import { medianPing } from "../lib/ping";
