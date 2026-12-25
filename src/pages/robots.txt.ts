@@ -2,7 +2,24 @@
 // out entirely while production keeps the real rules.
 import type { APIRoute } from "astro";
 
-const PROD = `User-agent: *
+// naming the search and AI bots changes nothing today (* already allows them),
+// it just means tightening * later can't quietly drop us out of AI answers.
+// a named group ignores * completely, so /admin/ has to be repeated in it
+const PROD = `User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+
+User-agent: *
 Allow: /
 Disallow: /admin/
 
