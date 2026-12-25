@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-description: How Lumix Solutions collects, uses, and protects your data.
+description: What Lumix Solutions collects when you browse or buy, why we keep it, who we share it with, and how to ask for it or have it removed.
 lastUpdated: November 25, 2026
 ---
 

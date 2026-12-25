@@ -32,7 +32,9 @@ const plans = [...g.plans].sort((a, b) => a.pricing.monthly - b.pricing.monthly)
 // back to the yaml copy for games without a hand-written entry
 const seo = GAME_SEO[g.slug];
 const seoTitle = seo?.title ?? g.label;
-const seoDescription = seo ? seo.description(price(plans[0].pricing.monthly)) : g.description;
+const fullDescription = seo ? seo.description(price(plans[0].pricing.monthly)) : g.description;
+// google chops around 160 and mid-sentence looks broken, so keep whole sentences only
+const seoDescription = fullDescription.split(/(?<=\.) /).reduce((out, s) => (`${out} ${s}`.length <= 160 ? `${out} ${s}` : out));
 const faq = g.slug === "fivem" ? FIVEM_FAQ : [];
 const faqSchema = faq.length && {
   "@context": "https://schema.org",
