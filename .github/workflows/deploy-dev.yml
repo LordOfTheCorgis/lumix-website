@@ -36,6 +36,9 @@ jobs:
       HAS_FTP: ${{ secrets.CPANEL_FTP_SERVER != '' }}
     steps:
       - uses: actions/checkout@v4
+        # the sitemap reads lastmod out of git log
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:

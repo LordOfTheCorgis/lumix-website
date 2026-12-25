@@ -4,7 +4,25 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 import sitemap from '@astrojs/sitemap';
-import { copyFileSync } from 'node:fs';
+import { copyFileSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+
+// last commit that touched the page's own file. a build-date lastmod on every
+// url would be a lie, and bing stops trusting the field once it catches one.
+// needs full history in CI (fetch-depth: 0)
+/** @param {string} url */
+function lastmod(url) {
+  const path = new URL(url).pathname.replace(/^\/|\/$/g, '') || 'index';
+  const game = path.match(/^games\/(.+)$/)?.[1];
+  const file = [
+    game && `src/content/games/${game}.json`,
+    `src/content/legal/${path}.md`,
+    `src/pages/${path}.astro`,
+    `src/pages/${path}/index.astro`,
+  ].find((f) => f && existsSync(f));
+  if (!file) return undefined;
+  return execFileSync('git', ['log', '-1', '--format=%cI', '--', file], { encoding: 'utf8' }).trim() || undefined;
+}
 
 // the live 404 is Apache's grey page that says an ErrorDocument failed, so
 // cPanel already points 404s at a file we never shipped. cPanel's default is
@@ -35,5 +53,5 @@ export default defineConfig({
     optimizeDeps: { include: ["cobe"] },
   },
 
-  integrations: [sitemap(), copy404]
+  integrations: [sitemap({ serialize: (item) => ({ ...item, lastmod: lastmod(item.url) }) }), copy404]
 });
