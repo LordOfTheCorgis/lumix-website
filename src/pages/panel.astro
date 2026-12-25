@@ -84,6 +84,12 @@ const groups = [
     <div class="shell">
       <h2 class="title">The actual panel</h2>
       <p class="small text-slate mt-3">Screens from one of our own FiveM servers. Tap any of them for full size.</p>
+      <figure class="m-0 mt-10">
+        <video controls muted playsinline preload="none" poster="/videos/panel-walkthrough.png" width="1280" height="720" class="block h-auto w-full border border-[var(--edge-strong)]" aria-label="Panel walkthrough: starting a server, watching the console and browsing files">
+          <source src="/videos/panel-walkthrough.webm" type="video/webm" />
+        </video>
+        <figcaption class="small text-fog mt-3">A silent walkthrough of our public demo server: start it, watch it boot, open the files, stop it.</figcaption>
+      </figure>
       <div class="mt-10 grid gap-10 lg:grid-cols-2">
         {shots.map(([img, caption, alt, wide]) => (
           <figure class:list={["m-0 min-w-0", wide && "lg:col-span-2"]}>
