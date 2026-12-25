@@ -51,12 +51,26 @@ const groups = [
     ],
   },
 ];
+
+// lets the walkthrough show up in video results and gives AI search something
+// to read, it can't watch a silent clip
+const videoSchema = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: "Lumi-Panel walkthrough",
+  description: "A silent walkthrough of the public demo server: start it, watch it boot, open the files, stop it.",
+  thumbnailUrl: "https://lumixsolutions.org/videos/panel-walkthrough.png",
+  contentUrl: "https://lumixsolutions.org/videos/panel-walkthrough.webm",
+  uploadDate: "2026-12-25T00:00:00-06:00",
+};
 ---
 
 <Layout
   title="Lumi-Panel Game Server Control Panel"
   description="Lumi-Panel is the control panel on every Lumix server: live console, crash explanations, file manager and SFTP, backups, a FiveM setup wizard and subuser roles."
 >
+  <script type="application/ld+json" set:html={JSON.stringify(videoSchema)} />
+
   <section class="section border-b border-[var(--edge)]">
     <div class="shell grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
       <div>
