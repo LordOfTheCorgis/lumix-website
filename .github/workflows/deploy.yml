@@ -54,6 +54,9 @@ jobs:
       HAS_FTP: ${{ secrets.CPANEL_FTP_SERVER != '' && secrets.CPANEL_FTP_PROD_USERNAME != '' && secrets.CPANEL_FTP_PROD_PASSWORD != '' }}
     steps:
       - uses: actions/checkout@v4
+        # the sitemap reads lastmod out of git log
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -118,6 +121,14 @@ jobs:
           dangerous-clean-slate: false
           # Manual runs are dry by default; pushes upload for real.
           dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+
+      # tells bing (and so copilot) plus the other IndexNow engines to recrawl now
+      # instead of whenever. google ignores it. the key is public on purpose, it's
+      # served at /<key>.txt to prove we own the site
+      - name: Ping IndexNow
+        if: env.HAS_FTP == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
+        continue-on-error: true
+        run: node scripts/indexnow.mjs
 
       # a green run that uploaded nothing is how a rotated secret goes unnoticed
       # for a week, so this fails loudly instead of printing a notice
