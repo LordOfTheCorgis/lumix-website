@@ -57,7 +57,10 @@ const ogImage = new URL(image, siteUrl).href;
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${siteUrl}/#organization`,
   name: brandName,
+  description: DEFAULT_DESCRIPTION,
+  email: links.email,
   legalName: "Lumix Solutions LLC",
   url: siteUrl,
   logo: `${siteUrl}/icon-512.png`,
@@ -73,6 +76,7 @@ const websiteSchema = {
   "@type": "WebSite",
   name: brandName,
   url: siteUrl,
+  publisher: { "@id": `${siteUrl}/#organization` },
 };
 
 const breadcrumbSchema = breadcrumbs && {
@@ -93,7 +97,7 @@ const breadcrumbSchema = breadcrumbs && {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="robots" content={noindex || isDev ? "noindex, nofollow" : "index, follow"} />
+    <meta name="robots" content={noindex || isDev ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
     <meta name="theme-color" content="#161114" />
     <meta name="color-scheme" content="dark" />
     <link rel="canonical" href={canonicalUrl} />
