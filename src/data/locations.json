@@ -10,7 +10,7 @@
     "pingUrl": "https://node-dtx01.lumixsolutions.org:8080/",
     "vms": [
       {
-        "name": "gm-srv-03",
+        "name": "DTX-01",
         "ip": ""
       }
     ]
@@ -26,11 +26,7 @@
     "pingUrl": "https://node-ash01.lumixsolutions.org:8080/",
     "vms": [
       {
-        "name": "gm-srv-02",
-        "ip": ""
-      },
-      {
-        "name": "staff-gm-srv-01",
+        "name": "ASH-1",
         "ip": ""
       }
     ]
@@ -46,19 +42,7 @@
     "pingUrl": "https://node-mia.lumixsolutions.org:8080/",
     "vms": [
       {
-        "name": "gm-srv-01",
-        "ip": ""
-      },
-      {
-        "name": "web-srv-01",
-        "ip": ""
-      },
-      {
-        "name": "web-srv-02",
-        "ip": ""
-      },
-      {
-        "name": "dev-srv-01",
+        "name": "MIA-1",
         "ip": ""
       }
     ]
